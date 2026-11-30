@@ -465,7 +465,7 @@
           <div class="w-full max-w-sm">
             <blockquote class="twitter-tweet" data-theme="dark">
               <p lang="en" dir="ltr">from the trenches to the promised land.</p>
-              &mdash; Moonkey (@OGMoonkey)
+              — Moonkey (@OGMoonkey)
               <a href="https://x.com/OGMoonkey/status/2127093097641521561">November 29, 2026</a>
             </blockquote>
           </div>
@@ -473,7 +473,7 @@
           <div class="w-full max-w-sm">
             <blockquote class="twitter-tweet" data-theme="dark">
               <p lang="en" dir="ltr">the trenches never close.</p>
-              &mdash; Moonkey (@OGMoonkey)
+              — Moonkey (@OGMoonkey)
               <a href="https://x.com/OGMoonkey/status/2126900576923664590">November 29, 2026</a>
             </blockquote>
           </div>
@@ -846,6 +846,26 @@
       renderGallery();
     }
 
+    let galleryVideoObserver = null;
+
+    function initGalleryVideoObserver() {
+      if (galleryVideoObserver) galleryVideoObserver.disconnect();
+      galleryVideoObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target;
+          if (entry.isIntersecting) {
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        });
+      }, { threshold: 0.15 });
+
+      document.querySelectorAll('#gallery-grid video').forEach((video) => {
+        galleryVideoObserver.observe(video);
+      });
+    }
+
     function renderGallery() {
       const grid = document.getElementById('gallery-grid');
       const moreBtn = document.getElementById('gallery-show-more');
@@ -858,7 +878,7 @@
 
       grid.innerHTML = visible.map((item, idx) => {
         const mediaHtml = item.type === 'motion'
-          ? `<video src="${item.src}" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" autoplay loop muted playsinline preload="metadata"></video>
+          ? `<video src="${item.src}#t=0.1" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" loop muted playsinline preload="metadata"></video>
              <span class="absolute left-2.5 top-2.5 rounded-md bg-cosmos-950/80 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-sunset-400 ring-1 ring-sunset-400/30">Video</span>`
           : `<img src="${item.src}" alt="${item.title}" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />`;
 
@@ -874,6 +894,8 @@
           </button>
         `;
       }).join('');
+
+      initGalleryVideoObserver();
 
       if (moreBtn) {
         if (filtered.length > INITIAL_GALLERY_LIMIT) {
