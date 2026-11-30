@@ -445,7 +445,7 @@
   </section>
 
   <!-- Community Art & Lore Gallery Section -->
-  <section id="gallery" class="relative border-t border-white/10 py-16 sm:py-24">
+  <section id="gallery" class="relative scroll-mt-20 border-t border-white/10 py-16 sm:py-24">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
@@ -864,8 +864,15 @@
     }
 
     function toggleShowMoreGallery() {
+      const wasExpanded = showAllGallery;
       showAllGallery = !showAllGallery;
       renderGallery();
+      if (wasExpanded) {
+        const gallerySection = document.getElementById('gallery');
+        if (gallerySection) {
+          gallerySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
     }
 
     let galleryVideoObserver = null;
