@@ -58,7 +58,6 @@
       overflow-x: hidden;
     }
 
-    /* Rich deep-blue cosmic night sky synced with the upper sky of Бени_2.jpg */
     .night-sky-bg {
       position: fixed;
       inset: 0;
@@ -69,7 +68,6 @@
         linear-gradient(125deg, transparent 22%, rgba(96, 165, 250, 0.05) 45%, rgba(251, 191, 36, 0.04) 55%, transparent 78%);
     }
 
-    /* Subtle diagonal Milky Way stardust band */
     .milky-way-dust {
       position: fixed;
       inset: 0;
@@ -81,7 +79,6 @@
       transform: rotate(-14deg) scale(1.25);
     }
 
-    /* Dense, rich starfield (multi-sized with warm/cool tints) */
     .starfield-dense {
       position: fixed;
       inset: 0;
@@ -120,7 +117,6 @@
       opacity: 0.95;
     }
 
-    /* Seamless 4-sided banner dissolution (top, bottom, left, right) into the starry sky */
     .seamless-banner-wrap {
       position: relative;
       mask-image:
@@ -151,6 +147,18 @@
       background: linear-gradient(135deg, #FFFFFF 12%, #FDE68A 50%, #F59E0B 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+    }
+
+    /* Smooth shimmer while media loads for the first time */
+    .media-skeleton {
+      background: linear-gradient(110deg, #091126 30%, #132248 50%, #091126 70%);
+      background-size: 200% 100%;
+      animation: skeletonShimmer 1.4s ease-in-out infinite;
+    }
+
+    @keyframes skeletonShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
     }
   </style>
 </head>
@@ -575,6 +583,7 @@
     const INITIAL_GALLERY_LIMIT = 8;
     let currentGalleryFilter = 'all';
     let showAllGallery = false;
+    const galleryCardCache = new Map();
 
     const GALLERY_ITEMS = [
       {
@@ -875,6 +884,68 @@
       }
     }
 
+    function getOrCreateGalleryCard(item) {
+      if (galleryCardCache.has(item.src)) {
+        return galleryCardCache.get(item.src);
+      }
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'glass-card group overflow-hidden rounded-2xl p-1.5 sm:p-2 text-left';
+      btn.onclick = () => openGalleryByItem(item);
+
+      const frame = document.createElement('div');
+      frame.className = 'media-skeleton relative aspect-square overflow-hidden rounded-xl bg-cosmos-950';
+
+      if (item.type === 'motion') {
+        const video = document.createElement('video');
+        video.src = item.src;
+        video.className = 'h-full w-full object-cover opacity-0 transition duration-500 group-hover:scale-105';
+        video.loop = true;
+        video.muted = true;
+        video.playsInline = true;
+        video.preload = 'auto';
+        video.addEventListener('loadeddata', () => {
+          video.classList.remove('opacity-0');
+          frame.classList.remove('media-skeleton');
+        }, { once: true });
+
+        const badge = document.createElement('span');
+        badge.className = 'absolute left-2 top-2 sm:left-2.5 sm:top-2.5 rounded-md bg-cosmos-950/80 px-1.5 py-0.5 sm:px-2 font-mono text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-sunset-400 ring-1 ring-sunset-400/30';
+        badge.textContent = 'Video';
+
+        frame.appendChild(video);
+        frame.appendChild(badge);
+      } else {
+        const img = document.createElement('img');
+        img.src = item.src;
+        img.alt = '';
+        img.decoding = 'async';
+        img.className = 'h-full w-full object-cover opacity-0 transition duration-500 group-hover:scale-105';
+        img.addEventListener('load', () => {
+          img.classList.remove('opacity-0');
+          frame.classList.remove('media-skeleton');
+        }, { once: true });
+        if (img.complete) {
+          img.classList.remove('opacity-0');
+          frame.classList.remove('media-skeleton');
+        }
+        frame.appendChild(img);
+      }
+
+      const meta = document.createElement('div');
+      meta.className = 'px-1.5 pt-2.5 pb-1 sm:px-2 sm:pt-3 sm:pb-1.5';
+      meta.innerHTML = `
+        <div class="truncate font-display text-xs sm:text-sm font-bold text-moon-100 group-hover:text-sunset-400">${item.title}</div>
+        <div class="mt-0.5 truncate text-[11px] sm:text-xs text-moon-400">${item.caption}</div>
+      `;
+
+      btn.appendChild(frame);
+      btn.appendChild(meta);
+      galleryCardCache.set(item.src, btn);
+      return btn;
+    }
+
     let galleryVideoObserver = null;
 
     function initGalleryVideoObserver() {
@@ -888,7 +959,7 @@
             video.pause();
           }
         });
-      }, { threshold: 0.15 });
+      }, { threshold: 0.1 });
 
       document.querySelectorAll('#gallery-grid video').forEach((video) => {
         galleryVideoObserver.observe(video);
@@ -905,24 +976,11 @@
       );
       const visible = showAllGallery ? filtered : filtered.slice(0, INITIAL_GALLERY_LIMIT);
 
-      grid.innerHTML = visible.map((item, idx) => {
-        const mediaHtml = item.type === 'motion'
-          ? `<video src="${item.src}#t=0.1" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" loop muted playsinline preload="metadata"></video>
-             <span class="absolute left-2 top-2 sm:left-2.5 sm:top-2.5 rounded-md bg-cosmos-950/80 px-1.5 py-0.5 sm:px-2 font-mono text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-sunset-400 ring-1 ring-sunset-400/30">Video</span>`
-          : `<img src="${item.src}" alt="${item.title}" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />`;
+      // Pause any videos currently in grid before rearranging
+      grid.querySelectorAll('video').forEach((v) => v.pause());
 
-        return `
-          <button type="button" onclick="openGalleryItem(${idx})" class="glass-card group overflow-hidden rounded-2xl p-1.5 sm:p-2 text-left">
-            <div class="relative aspect-square overflow-hidden rounded-xl bg-cosmos-950">
-              ${mediaHtml}
-            </div>
-            <div class="px-1.5 pt-2.5 pb-1 sm:px-2 sm:pt-3 sm:pb-1.5">
-              <div class="truncate font-display text-xs sm:text-sm font-bold text-moon-100 group-hover:text-sunset-400">${item.title}</div>
-              <div class="mt-0.5 truncate text-[11px] sm:text-xs text-moon-400">${item.caption}</div>
-            </div>
-          </button>
-        `;
-      }).join('');
+      // Swap visible cards without destroying cached media elements
+      grid.replaceChildren(...visible.map(getOrCreateGalleryCard));
 
       initGalleryVideoObserver();
 
@@ -936,11 +994,7 @@
       }
     }
 
-    function openGalleryItem(index) {
-      const filtered = GALLERY_ITEMS.filter(item =>
-        currentGalleryFilter === 'all' ? true : item.type === currentGalleryFilter
-      );
-      const item = filtered[index];
+    function openGalleryByItem(item) {
       if (!item) return;
 
       const lightbox = document.getElementById('lightbox');
