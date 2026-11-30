@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>$MOONKEY — The Community Is The Key</title>
+  <link rel="icon" type="image/jpeg" href="4RooD6-l_400x400.jpg" />
+  
+  <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cosmos: {
+              950: '#050916',
+              900: '#091126',
+              800: '#101C3D',
+              700: '#1A2C5B',
+            },
+            sunset: {
+              300: '#FCD34D',
+              400: '#FBBF24',
+              500: '#F59E0B',
+              600: '#D97706',
+            },
+            moon: {
+              100: '#F8FAFC',
+              200: '#E2E8F0',
+              400: '#94A3B8',
+            }
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          boxShadow: {
+            'gold-glow': '0 0 36px -5px rgba(245, 158, 11, 0.35)',
+            'gold-soft': '0 0 22px rgba(251, 191, 36, 0.18)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #070E20;
+      color: #F8FAFC;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Rich deep-blue cosmic night sky synced with the upper sky of Бени_2.jpg */
+    .night-sky-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 90% 50% at 50% 0%, #14234B 0%, #0A132B 48%, #050916 100%),
+        linear-gradient(125deg, transparent 22%, rgba(96, 165, 250, 0.05) 45%, rgba(251, 191, 36, 0.04) 55%, transparent 78%);
+    }
+
+    /* Subtle diagonal Milky Way stardust band */
+    .milky-way-dust {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 75% 18% at 35% 32%, rgba(147, 197, 253, 0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 70% 16% at 68% 68%, rgba(253, 230, 138, 0.05) 0%, transparent 70%);
+      transform: rotate(-14deg) scale(1.25);
+    }
+
+    /* Dense, rich starfield (multi-sized with warm/cool tints) */
+    .starfield-dense {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        radial-gradient(1px 1px at 18px 24px, rgba(255, 255, 255, 0.9), transparent),
+        radial-gradient(1.2px 1.2px at 54px 88px, rgba(226, 232, 240, 0.75), transparent),
+        radial-gradient(1px 1px at 96px 42px, rgba(253, 230, 138, 0.85), transparent),
+        radial-gradient(1.5px 1.5px at 138px 134px, rgba(255, 255, 255, 0.92), transparent),
+        radial-gradient(1px 1px at 182px 68px, rgba(186, 230, 253, 0.85), transparent),
+        radial-gradient(1.2px 1.2px at 224px 176px, rgba(255, 255, 255, 0.8), transparent),
+        radial-gradient(1px 1px at 268px 28px, rgba(255, 255, 255, 0.88), transparent),
+        radial-gradient(1.6px 1.6px at 312px 118px, rgba(253, 224, 71, 0.85), transparent),
+        radial-gradient(1px 1px at 356px 195px, rgba(255, 255, 255, 0.75), transparent),
+        radial-gradient(1.2px 1.2px at 398px 52px, rgba(186, 230, 253, 0.88), transparent),
+        radial-gradient(1px 1px at 442px 146px, rgba(255, 255, 255, 0.82), transparent),
+        radial-gradient(1.5px 1.5px at 486px 84px, rgba(253, 230, 138, 0.82), transparent);
+      background-size: 510px 220px;
+      opacity: 0.92;
+    }
+
+    .starfield-bright {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 72px 64px, rgba(255, 255, 255, 0.98), rgba(255,255,255,0.18) 60%, transparent),
+        radial-gradient(2.2px 2.2px at 235px 155px, rgba(253, 224, 71, 0.92), rgba(253,224,71,0.15) 60%, transparent),
+        radial-gradient(1.8px 1.8px at 410px 48px, rgba(186, 230, 253, 0.95), rgba(186,230,253,0.15) 60%, transparent),
+        radial-gradient(2.2px 2.2px at 565px 210px, rgba(255, 255, 255, 0.95), rgba(255,255,255,0.18) 60%, transparent),
+        radial-gradient(1.8px 1.8px at 725px 96px, rgba(253, 230, 138, 0.9), rgba(253,230,138,0.15) 60%, transparent),
+        radial-gradient(2px 2px at 845px 265px, rgba(255, 255, 255, 0.92), rgba(255,255,255,0.18) 60%, transparent);
+      background-size: 900px 310px;
+      opacity: 0.95;
+    }
+
+    /* Seamless 4-sided banner dissolution (top, bottom, left, right) into the starry sky */
+    .seamless-banner-wrap {
+      position: relative;
+      mask-image:
+        linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, black 16%, black 66%, transparent 100%);
+      -webkit-mask-image:
+        linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, black 16%, black 66%, transparent 100%);
+      mask-composite: intersect;
+      -webkit-mask-composite: source-in;
+    }
+
+    .glass-card {
+      background: rgba(12, 21, 44, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(251, 191, 36, 0.18);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(251, 191, 36, 0.42);
+      box-shadow: 0 14px 36px -8px rgba(0, 0, 0, 0.7), 0 0 24px -6px rgba(245, 158, 11, 0.22);
+    }
+
+    .text-gradient-gold {
+      background: linear-gradient(135deg, #FFFFFF 12%, #FDE68A 50%, #F59E0B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-sunset-500 selection:text-cosmos-950">
+
+  <!-- Deep-Blue Starry Night Sky Background -->
+  <div class="night-sky-bg" aria-hidden="true"></div>
+  <div class="milky-way-dust" aria-hidden="true"></div>
+  <div class="starfield-dense" aria-hidden="true"></div>
+  <div class="starfield-bright" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-cosmos-950/75 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="relative h-10 w-10 overflow-hidden rounded-full ring-2 ring-sunset-400/75 shadow-gold-soft transition group-hover:ring-sunset-300">
+          <img 
+            src="4RooD6-l_400x400.jpg" 
+            alt="$MOONKEY Avatar" 
+            class="h-full w-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="hidden h-full w-full items-center justify-center bg-cosmos-800 font-display text-sm font-bold text-sunset-400">MK</div>
+        </div>
+        <span class="font-display text-lg font-bold tracking-tight text-moon-100">$MOONKEY</span>
+      </a>
+
+      <nav class="hidden items-center gap-7 text-sm font-medium text-moon-200/85 md:flex">
+        <a href="#origin" class="transition hover:text-sunset-400">Origin</a>
+        <a href="#facts" class="transition hover:text-sunset-400">On-Chain Facts</a>
+        <a href="#gallery" class="transition hover:text-sunset-400">Community Art</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <a
+          href="https://x.com/OGMoonkey"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="X"
+          class="inline-flex items-center justify-center rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-moon-100 transition hover:border-sunset-400/50 hover:bg-white/10"
+        >
+          X
+        </a>
+        <a
+          href="https://t.me/OGMoonkey"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Telegram"
+          class="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-moon-100 transition hover:border-sunset-400/50 hover:bg-white/10"
+        >
+          <svg class="h-3.5 w-3.5 text-sunset-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M21.5 3.6c.3-.1.6.2.5.5l-3.1 15.1c-.1.5-.7.7-1.1.4l-4.2-3.1-2.1 2c-.2.2-.6.1-.7-.2l-1.5-4.9-4.6-1.5c-.5-.2-.5-.8-.1-1L21.5 3.6zm-2.1 2.7L7.3 11.7l2.9 1 7.2-5.4c.2-.2.5.1.3.3l-5.8 6.3.2 3.1 1.7-1.6 3.1 2.3 1.9-14.7z"/>
+          </svg>
+          <span class="hidden sm:inline">Telegram</span>
+        </a>
+        <a
+          href="https://jup.ag/tokens/BRZ5aeJCDuruA42V1CntqKvofa2G7DS3yyxx1pZEpump"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-lg bg-gradient-to-r from-sunset-500 to-sunset-400 px-3.5 py-1.5 font-display text-xs font-bold text-cosmos-950 shadow-gold-soft transition hover:brightness-110"
+        >
+          Buy $MOONKEY
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden pt-2 pb-16 sm:pt-4 sm:pb-24">
+    <div class="mx-auto max-w-7xl px-2 sm:px-6">
+      
+      <!-- Seamless 4-Sided Borderless Banner Melting Into the Starry Sky -->
+      <div class="seamless-banner-wrap relative mx-auto mb-4 max-w-6xl overflow-hidden">
+        <div class="aspect-[21/7.2] w-full overflow-hidden">
+          <img 
+            src="Бени_2.jpg" 
+            alt="Moonkey CTO Cosmic Horizon" 
+            class="h-full w-full object-contain sm:object-cover object-center"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="hidden h-full w-full flex-col items-center justify-center bg-gradient-to-r from-cosmos-900 via-cosmos-800 to-amber-950/40 p-6 text-center">
+            <span class="font-display text-sm uppercase tracking-widest text-sunset-400">Hero Banner</span>
+            <span class="mt-1 text-xs text-moon-400">Бени_2.jpg</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Copy & Contract Box -->
+      <div class="relative z-10 mx-auto -mt-4 max-w-3xl px-2 text-center sm:-mt-8">
+
+        <h1 class="font-display text-4xl font-bold leading-tight tracking-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.75)] sm:text-5xl md:text-6xl">
+          <span class="text-gradient-gold">The moon is the destination.<br />The community is the key.</span>
+        </h1>
+
+        <p class="mx-auto mt-10 max-w-2xl text-base leading-relaxed text-moon-200/90 sm:mt-12 sm:text-lg">
+          Built on Solana. Owned by the community.
+        </p>
+
+        <!-- Contract Address Copy Bar -->
+        <div class="mx-auto mt-8 max-w-xl">
+          <div class="flex flex-col items-center justify-between gap-3 rounded-xl border border-sunset-400/35 bg-cosmos-900/85 p-2.5 pl-4 shadow-gold-soft backdrop-blur-md sm:flex-row">
+            <div class="flex items-center gap-2 overflow-hidden text-left">
+              <span class="shrink-0 font-mono text-xs font-semibold uppercase text-sunset-400">CA:</span>
+              <code id="ca-text" class="truncate font-mono text-xs text-moon-100 sm:text-sm">BRZ5aeJCDuruA42V1CntqKvofa2G7DS3yyxx1pZEpump</code>
+            </div>
+            <button 
+              onclick="copyCA()" 
+              id="copy-btn"
+              class="w-full shrink-0 rounded-lg bg-sunset-500 px-4 py-2 font-display text-xs font-bold uppercase tracking-wider text-cosmos-950 transition hover:bg-sunset-400 active:scale-95 sm:w-auto"
+            >
+              Copy CA
+            </button>
+          </div>
+          <p id="copy-feedback" class="mt-2 h-4 font-mono text-xs text-sunset-300 opacity-0 transition-opacity duration-200">
+            Contract address copied to clipboard!
+          </p>
+        </div>
+
+        <!-- Primary Hero Buttons (Buy on Jupiter & Chart) -->
+        <div class="mx-auto mt-6 flex max-w-md flex-col items-stretch justify-center gap-3 sm:max-w-none sm:flex-row sm:items-center sm:gap-3.5">
+          <a
+            href="https://jup.ag/tokens/BRZ5aeJCDuruA42V1CntqKvofa2G7DS3yyxx1pZEpump"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full rounded-xl bg-gradient-to-r from-sunset-500 to-sunset-400 px-6 py-3 font-display text-sm font-bold text-cosmos-950 shadow-gold-glow transition hover:brightness-110 sm:w-auto"
+          >
+            Buy on Jupiter
+          </a>
+          <a
+            href="https://dexscreener.com/solana/BRZ5aeJCDuruA42V1CntqKvofa2G7DS3yyxx1pZEpump"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full rounded-xl border border-white/15 bg-cosmos-900/80 px-6 py-3 font-display text-sm font-semibold text-moon-100 backdrop-blur-md transition hover:border-sunset-400/50 hover:bg-cosmos-800 sm:w-auto"
+          >
+            Chart
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Origin Story Section -->
+  <section id="origin" class="relative border-t border-white/10 py-20 sm:py-28">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+        
+        <!-- Origin Video -->
+        <div class="lg:col-span-5">
+          <div class="glass-card overflow-hidden rounded-2xl p-2.5">
+            <div class="aspect-[4/3] overflow-hidden rounded-xl bg-cosmos-950">
+              <video 
+                src="7IzlmIKFTK3BQKc1.mp4" 
+                poster="HYPNQRvbwAA70iU.jpg"
+                autoplay 
+                muted 
+                loop 
+                playsinline
+                class="h-full w-full object-cover"
+              ></video>
+            </div>
+          </div>
+        </div>
+
+        <!-- Origin Narrative -->
+        <div class="lg:col-span-7">
+          <h2 class="mb-8 font-display text-3xl font-bold tracking-tight text-moon-100 sm:text-4xl">
+            The Origin
+          </h2>
+
+          <p class="text-lg font-medium leading-relaxed text-moon-100 sm:text-xl">
+            Moonkey didn’t come from an ad agency. It started in a much more interesting way.
+          </p>
+
+          <div class="mt-6 space-y-6 text-base leading-8 text-moon-200/85 sm:text-[17px]">
+            <p>
+              On July 16, 2026, Pump.fun (the main platform for launching memecoins on Solana) posted an image titled “total memetic domination.” In the picture, a giant capsule opens above Earth and releases a crowd of familiar internet memes: Pepe, Doge, Wojak, and many others.
+            </p>
+            <p>
+              Among them was only one unfamiliar figure: a small monkey in a spacesuit. That’s what caught people’s attention. It had no name, no backstory, and no fans. Just a completely new character among memes everyone already knew.
+            </p>
+          </div>
+
+          <p class="mt-8 border-t border-white/10 pt-6 font-display text-xl font-semibold tracking-tight text-sunset-300 sm:text-2xl">
+            That’s how Moonkey was born.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- On-Chain Facts Section -->
+  <section id="facts" class="relative border-t border-white/10 py-16 sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="mx-auto max-w-2xl text-center">
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-sunset-400">Transparent Fundamentals</span>
+        <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-moon-100 sm:text-4xl">
+          Simple, verifiable on-chain facts
+        </h2>
+        <p class="mt-4 text-base text-moon-200/85 sm:text-lg">
+          Everything is on the blockchain. You can check it yourself.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+        <!-- Fact 1 -->
+        <div class="glass-card rounded-2xl p-7">
+          <div class="font-mono text-2xl font-bold tracking-tight text-sunset-400 sm:text-[26px]">100%</div>
+          <h3 class="mt-3 font-display text-lg font-bold text-moon-100">Community Owned</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-moon-200/85">
+            Fair launch. No team tokens, no investors, no hidden wallets.
+          </p>
+        </div>
+
+        <!-- Fact 2 -->
+        <div class="glass-card rounded-2xl p-7">
+          <div class="font-mono text-2xl font-bold tracking-tight text-sunset-400 sm:text-[26px]">Burned</div>
+          <h3 class="mt-3 font-display text-lg font-bold text-moon-100">Locked Liquidity</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-moon-200/85">
+            Liquidity is locked and burned forever. No one can touch it.
+          </p>
+        </div>
+
+        <!-- Fact 3 -->
+        <div class="glass-card rounded-2xl p-7">
+          <div class="font-mono text-2xl font-bold tracking-tight text-sunset-400 sm:text-[26px]">Deflationary</div>
+          <h3 class="mt-3 font-display text-lg font-bold text-moon-100">Early Supply Burned</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-moon-200/85">
+            Over 14.3% of all tokens were burned at the start. Less supply — forever.
+          </p>
+        </div>
+
+        <!-- Fact 4 -->
+        <div class="glass-card rounded-2xl p-7">
+          <div class="font-mono text-2xl font-bold tracking-tight text-sunset-400 sm:text-[26px]">100% Fees</div>
+          <h3 class="mt-3 font-display text-lg font-bold text-moon-100">Auto SOL Rewards</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-moon-200/85">
+            All creator fees go straight to holders. Automatically.
+          </p>
+        </div>
+
+        <!-- Fact 5 -->
+        <div class="glass-card rounded-2xl p-7">
+          <div class="font-mono text-2xl font-bold tracking-tight text-sunset-400 sm:text-[26px]">213+ SOL</div>
+          <h3 class="mt-3 font-display text-lg font-bold text-moon-100">Distributed to Holders</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-moon-200/85">
+            Already paid more than 213 SOL to holders. This number will keep growing.
+          </p>
+        </div>
+
+        <!-- Fact 6 -->
+        <div class="glass-card rounded-2xl p-7">
+          <div class="font-mono text-2xl font-bold tracking-tight text-sunset-400 sm:text-[26px]">70+ Days</div>
+          <h3 class="mt-3 font-display text-lg font-bold text-moon-100">Average Hold Time</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-moon-200/85">
+            People hold for over 70 days on average. Not a quick flip.
+          </p>
+        </div>
+      </div>
+
+      <p class="mt-8 text-center font-mono text-xs text-moon-400 sm:text-sm">
+        <a href="https://solscan.io/token/BRZ5aeJCDuruA42V1CntqKvofa2G7DS3yyxx1pZEpump" target="_blank" rel="noopener noreferrer" class="underline decoration-white/20 underline-offset-4 transition hover:text-sunset-400 hover:decoration-sunset-400/60">Solscan</a>
+        <span class="mx-2 text-moon-400/50">·</span>
+        <a href="https://dexscreener.com/solana/BRZ5aeJCDuruA42V1CntqKvofa2G7DS3yyxx1pZEpump" target="_blank" rel="noopener noreferrer" class="underline decoration-white/20 underline-offset-4 transition hover:text-sunset-400 hover:decoration-sunset-400/60">DexScreener</a>
+        <span class="mx-2 text-moon-400/50">·</span>
+        <a href="https://rugcheck.xyz/tokens/BRZ5aeJCDuruA42V1CntqKvofa2G7DS3yyxx1pZEpump" target="_blank" rel="noopener noreferrer" class="underline decoration-white/20 underline-offset-4 transition hover:text-sunset-400 hover:decoration-sunset-400/60">RugCheck</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Community Art & Lore Gallery Section -->
+  <section id="gallery" class="relative border-t border-white/10 py-16 sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-sunset-400">Visual Universe</span>
+          <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-moon-100 sm:text-4xl">
+            Community Art & Lore
+          </h2>
+          <p class="mt-1.5 text-sm text-moon-200/75">Art and videos made by the community.</p>
+        </div>
+
+        <div class="inline-flex self-start rounded-xl border border-white/15 bg-cosmos-900/85 p-1 backdrop-blur-md sm:self-auto" role="tablist" aria-label="Gallery filter">
+          <button type="button" data-filter="all" onclick="setGalleryFilter('all')" class="gallery-filter-btn rounded-lg px-3.5 py-1.5 font-display text-xs font-bold bg-sunset-500 text-cosmos-950">All</button>
+          <button type="button" data-filter="art" onclick="setGalleryFilter('art')" class="gallery-filter-btn rounded-lg px-3.5 py-1.5 font-display text-xs font-semibold text-moon-200/85 hover:text-moon-100">Art</button>
+          <button type="button" data-filter="motion" onclick="setGalleryFilter('motion')" class="gallery-filter-btn rounded-lg px-3.5 py-1.5 font-display text-xs font-semibold text-moon-200/85 hover:text-moon-100">Videos</button>
+        </div>
+      </div>
+
+      <div id="gallery-grid" class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"></div>
+
+      <div class="mt-10 flex justify-center">
+        <button id="gallery-show-more" type="button" onclick="toggleShowMoreGallery()" class="hidden rounded-xl border border-sunset-400/35 bg-cosmos-900/85 px-6 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-sunset-300 backdrop-blur-md transition hover:border-sunset-400 hover:bg-cosmos-800">
+          Show more
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- From X Section -->
+  <section id="from-x" class="relative border-t border-white/10 pt-16 pb-24 sm:pt-20 sm:pb-28">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="mx-auto max-w-2xl text-center">
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-sunset-400">LATEST</span>
+        <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-moon-100 sm:text-4xl">
+          From X
+        </h2>
+      </div>
+
+      <div class="mt-10">
+        <div class="flex flex-col md:flex-row gap-6 justify-center items-start px-4">
+          <div class="w-full max-w-sm">
+            <blockquote class="twitter-tweet" data-theme="dark">
+              <p lang="en" dir="ltr">from the trenches to the promised land.</p>
+              &mdash; Moonkey (@OGMoonkey)
+              <a href="https://x.com/OGMoonkey/status/2127093097641521561">November 29, 2026</a>
+            </blockquote>
+          </div>
+
+          <div class="w-full max-w-sm">
+            <blockquote class="twitter-tweet" data-theme="dark">
+              <p lang="en" dir="ltr">the trenches never close.</p>
+              &mdash; Moonkey (@OGMoonkey)
+              <a href="https://x.com/OGMoonkey/status/2126900576923664590">November 29, 2026</a>
+            </blockquote>
+          </div>
+        </div>
+        <script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to Buy Section -->
+  <section id="how-to-buy" class="relative border-t border-white/10 pt-16 pb-24 sm:pt-20 sm:pb-28">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <h2 class="text-center font-display text-2xl font-bold tracking-tight text-moon-100 sm:text-3xl">
+        How to Buy
+      </h2>
+
+      <div class="mt-8 grid gap-5 md:grid-cols-3">
+        <div class="glass-card rounded-2xl p-6">
+          <div class="font-mono text-xs font-semibold text-sunset-400">01</div>
+          <h3 class="mt-2 font-display text-base font-bold text-moon-100">Copy the CA</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-moon-200/80">
+            Copy the address above.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6">
+          <div class="font-mono text-xs font-semibold text-sunset-400">02</div>
+          <h3 class="mt-2 font-display text-base font-bold text-moon-100">Open Jupiter</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-moon-200/80">
+            Use the Buy button or paste the CA on Jupiter.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6">
+          <div class="font-mono text-xs font-semibold text-sunset-400">03</div>
+          <h3 class="mt-2 font-display text-base font-bold text-moon-100">Swap SOL for $MOONKEY</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-moon-200/80">
+            Enter the amount and confirm the swap.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="relative border-t border-white/10 bg-cosmos-950/85 py-10 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-4 sm:flex-row sm:px-6">
+      <div class="flex items-center gap-3">
+        <img src="4RooD6-l_400x400.jpg" alt="$MOONKEY" class="h-8 w-8 rounded-full object-cover ring-1 ring-sunset-400/50" />
+        <span class="font-display text-sm font-bold text-moon-100">$MOONKEY</span>
+        <span class="text-xs text-moon-400">• Built by the community on Solana</span>
+      </div>
+
+      <div class="flex items-center gap-6 text-xs font-medium text-moon-400">
+        <a href="https://x.com/OGMoonkey" target="_blank" rel="noopener noreferrer" class="transition hover:text-sunset-400">X</a>
+        <a href="https://t.me/OGMoonkey" target="_blank" rel="noopener noreferrer" class="transition hover:text-sunset-400">Telegram</a>
+        <a href="https://dexscreener.com/solana/BRZ5aeJCDuruA42V1CntqKvofa2G7DS3yyxx1pZEpump" target="_blank" rel="noopener noreferrer" class="transition hover:text-sunset-400">Dexscreener</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Gallery -->
+  <div id="lightbox" onclick="closeModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-cosmos-950/90 p-4 backdrop-blur-md">
+    <div onclick="event.stopPropagation()" class="relative max-w-3xl overflow-hidden rounded-2xl border border-sunset-400/30 bg-cosmos-900 p-3 shadow-2xl">
+      <div id="lightbox-media" class="flex items-center justify-center overflow-hidden rounded-xl bg-cosmos-950"></div>
+      <div class="mt-3 flex items-center justify-between gap-4 px-2">
+        <div>
+          <div id="lightbox-title" class="font-display text-sm font-bold text-moon-100"></div>
+          <div id="lightbox-caption" class="mt-0.5 text-xs text-moon-400"></div>
+        </div>
+        <button onclick="closeModal()" class="shrink-0 rounded-lg bg-white/10 px-3 py-1.5 text-xs font-semibold text-moon-200 hover:bg-white/20">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const INITIAL_GALLERY_LIMIT = 8;
+    let currentGalleryFilter = 'all';
+    let showAllGallery = false;
+
+    const GALLERY_ITEMS = [
+      {
+        "type": "motion",
+        "src": "pavBIbFcGeed931A.mp4",
+        "title": "Before Launch",
+        "caption": "Every bolt checked before liftoff"
+      },
+      {
+        "type": "motion",
+        "src": "Sqr5Teyclf4_39P_.mp4",
+        "title": "Above the Blue",
+        "caption": "Steady pace above the clouds"
+      },
+      {
+        "type": "motion",
+        "src": "RKF23KJn_AUsh7GP.mp4",
+        "title": "Bunker Spark",
+        "caption": "Still breathing in the dark"
+      },
+      {
+        "type": "motion",
+        "src": "wdWWB4oI1f2of2Vz.mp4",
+        "title": "Night Broadcast",
+        "caption": "Tuning in toward the moon"
+      },
+      {
+        "type": "motion",
+        "src": "6kKUqlFyELN2V0OQ.mp4",
+        "title": "Shake Off the Noise",
+        "caption": "Drop the weight and move"
+      },
+      {
+        "type": "motion",
+        "src": "hhEi8rPZtGCh1K3m.mp4",
+        "title": "Moonkey Grand Prix",
+        "caption": "Across craters into the light"
+      },
+      {
+        "type": "motion",
+        "src": "vKihhmsFgwR7A1PJ.mp4",
+        "title": "Lunar Outpost",
+        "caption": "Now we build on the moon"
+      },
+      {
+        "type": "motion",
+        "src": "cKu0PZ-imQ9lpETz.mp4",
+        "title": "Ascent to Orbit",
+        "caption": "Calm mind rising to the moon"
+      },
+      {
+        "type": "motion",
+        "src": "759jSXo96qsVqxp3.mp4",
+        "title": "Moonkey Outpost",
+        "caption": "City streets to lunar base"
+      },
+      {
+        "type": "motion",
+        "src": "DYY8Xyt7mgRkXOZt.mp4",
+        "title": "Chart & Throttle",
+        "caption": "Late nights, eyes on the chart"
+      },
+      {
+        "type": "motion",
+        "src": "fCF7MpsKbfq8FsU3.mp4",
+        "title": "Lunar Colony",
+        "caption": "Rovers, bananas, room to grow"
+      },
+      {
+        "type": "motion",
+        "src": "FMnFH5-fzxyXpI5_.mp4",
+        "title": "Night Checklist",
+        "caption": "Prepping for the full moon"
+      },
+      {
+        "type": "motion",
+        "src": "Ke88kUGx5y_t17sC.mp4",
+        "title": "Banana Club",
+        "caption": "Live band and lounge vibes"
+      },
+      {
+        "type": "motion",
+        "src": "P4DDg_1295cOPRRV.mp4",
+        "title": "The Moon Is Flat",
+        "caption": "Chalk, tea, handmade rocket"
+      },
+      {
+        "type": "motion",
+        "src": "PkPzTZlWGx0CAjOt.mp4",
+        "title": "The Rendez-Vous",
+        "caption": "Coastal cruise in MOONKEY19"
+      },
+      {
+        "type": "motion",
+        "src": "tVZ1tTFJ4FSL-J0O.mp4",
+        "title": "Campus Walk",
+        "caption": "Familiar faces, good energy"
+      },
+      {
+        "type": "motion",
+        "src": "F4EqY2wErT8iSTnM.mp4",
+        "title": "Sunset Launch",
+        "caption": "Rocket liftoff at dusk"
+      },
+      {
+        "type": "motion",
+        "src": "PElGFQFQg38x8-zo.mp4",
+        "title": "Trading Floor",
+        "caption": "Green candles and liftoff"
+      },
+      {
+        "type": "motion",
+        "src": "t_-yu8GgmxKAC4Ao.mp4",
+        "title": "Grand Hall Encore",
+        "caption": "Full orchestra for $moonkey"
+      },
+      {
+        "type": "motion",
+        "src": "yysll1zipouqrmdp.mp4",
+        "title": "Moon and Beyond",
+        "caption": "City lights and heavy liftoff"
+      },
+      {
+        "type": "art",
+        "src": "HWPYr5mbQAANO3G.jpg",
+        "title": "High Rollers",
+        "caption": "Rolling dice with conviction"
+      },
+      {
+        "type": "art",
+        "src": "HWxsBieWUAAU_YO.jpg",
+        "title": "The Verdict",
+        "caption": "Order in the lunar court"
+      },
+      {
+        "type": "art",
+        "src": "HX6D6kOasAAXr9h.jpg",
+        "title": "The Summit",
+        "caption": "Walking in like we own it"
+      },
+      {
+        "type": "art",
+        "src": "HXNGwyAaMAAlUq4.jpg",
+        "title": "Solana Cruiser",
+        "caption": "Rolling deep on Solana"
+      },
+      {
+        "type": "art",
+        "src": "HXRmIb-b0AAK0Yl.jpg",
+        "title": "1000X Ticket",
+        "caption": "Winning ticket at the counter"
+      },
+      {
+        "type": "art",
+        "src": "HXxNjheaUAAx4mk.jpg",
+        "title": "Origin Story",
+        "caption": "Launched in a capsule"
+      },
+      {
+        "type": "art",
+        "src": "HYGT0DNaAAAJxgk.jpg",
+        "title": "Only the Pill",
+        "caption": "Skip the noise, take the pill"
+      },
+      {
+        "type": "art",
+        "src": "HYOefToWAAEmHAB.jpg",
+        "title": "Unbothered",
+        "caption": "Sipping matcha as it burns"
+      },
+      {
+        "type": "art",
+        "src": "HYRO5a1bEAAne3c.jpg",
+        "title": "Eye on the Moon",
+        "caption": "Locked in, no backing down"
+      },
+      {
+        "type": "art",
+        "src": "moonkey_intern_office_clean.jpg",
+        "title": "Night Shift",
+        "caption": "On-chain metrics till dawn"
+      },
+      {
+        "type": "art",
+        "src": "HW3EmYgb0AAeqOC.jpg",
+        "title": "Zero Fucks Given",
+        "caption": "Loud orange, quiet conviction"
+      },
+      {
+        "type": "art",
+        "src": "HW-hnS7akAEeU8p.jpg",
+        "title": "Evening Trade",
+        "caption": "Sharing a banana at dusk"
+      },
+      {
+        "type": "art",
+        "src": "HWIdzKaaEAAlrOA.jpg",
+        "title": "Pulled Over",
+        "caption": "Just cruising with a banana"
+      },
+      {
+        "type": "art",
+        "src": "HWjUITiasAArzbt.jpg",
+        "title": "Shop Floor",
+        "caption": "Checking essentials in Sephora"
+      },
+      {
+        "type": "art",
+        "src": "HWTGRsraMAEt5YV.jpg",
+        "title": "Rocket Blueprints",
+        "caption": "Stocking up for the build"
+      },
+      {
+        "type": "art",
+        "src": "HX_qX0YaUAAGT6i.jpg",
+        "title": "Rain on the Rim",
+        "caption": "Storms never last forever"
+      },
+      {
+        "type": "art",
+        "src": "HXbpZW-boAAFP33.jpg",
+        "title": "Under the Sink",
+        "caption": "Fixing leaks hands-on"
+      },
+      {
+        "type": "art",
+        "src": "HXwpMDtbwAAJc2X.jpg",
+        "title": "Deep Vein",
+        "caption": "Mining diamonds in the dark"
+      },
+      {
+        "type": "art",
+        "src": "HXx2750WcAA-J0Y.jpg",
+        "title": "Heavyweight Stance",
+        "caption": "Holding ground in the ring"
+      },
+      {
+        "type": "art",
+        "src": "HYJdi3zasAAtSWE.jpg",
+        "title": "Street Tag",
+        "caption": "Leaving our mark on the wall"
+      },
+      {
+        "type": "art",
+        "src": "HWs-3zzbMAASthX.jpg",
+        "title": "Knocking on the Door",
+        "caption": "At the right doorstep"
+      },
+      {
+        "type": "art",
+        "src": "HXoO3TebQAAaOUY.jpg",
+        "title": "Time on Our Side",
+        "caption": "Patience rewards the long view"
+      },
+      {
+        "type": "art",
+        "src": "moonkey_night_horizon.jpg",
+        "title": "Night Horizon",
+        "caption": "Moonrise above the valley"
+      }
+    ];
+
+    function copyCA() {
+      const caText = document.getElementById('ca-text').innerText.trim();
+      navigator.clipboard.writeText(caText).then(() => {
+        const btn = document.getElementById('copy-btn');
+        const feedback = document.getElementById('copy-feedback');
+        btn.innerText = 'Copied!';
+        feedback.classList.remove('opacity-0');
+        setTimeout(() => {
+          btn.innerText = 'Copy CA';
+          feedback.classList.add('opacity-0');
+        }, 2200);
+      });
+    }
+
+    function setGalleryFilter(filter) {
+      currentGalleryFilter = filter;
+      showAllGallery = false;
+      document.querySelectorAll('.gallery-filter-btn').forEach(btn => {
+        const active = btn.dataset.filter === filter;
+        btn.className = active
+          ? 'gallery-filter-btn rounded-lg px-3.5 py-1.5 font-display text-xs font-bold bg-sunset-500 text-cosmos-950'
+          : 'gallery-filter-btn rounded-lg px-3.5 py-1.5 font-display text-xs font-semibold text-moon-200/85 hover:text-moon-100';
+      });
+      renderGallery();
+    }
+
+    function toggleShowMoreGallery() {
+      showAllGallery = !showAllGallery;
+      renderGallery();
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById('gallery-grid');
+      const moreBtn = document.getElementById('gallery-show-more');
+      if (!grid) return;
+
+      const filtered = GALLERY_ITEMS.filter(item =>
+        currentGalleryFilter === 'all' ? true : item.type === currentGalleryFilter
+      );
+      const visible = showAllGallery ? filtered : filtered.slice(0, INITIAL_GALLERY_LIMIT);
+
+      grid.innerHTML = visible.map((item, idx) => {
+        const mediaHtml = item.type === 'motion'
+          ? `<video src="${item.src}" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" autoplay loop muted playsinline preload="metadata"></video>
+             <span class="absolute left-2.5 top-2.5 rounded-md bg-cosmos-950/80 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-sunset-400 ring-1 ring-sunset-400/30">Video</span>`
+          : `<img src="${item.src}" alt="${item.title}" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />`;
+
+        return `
+          <button type="button" onclick="openGalleryItem(${idx})" class="glass-card group overflow-hidden rounded-2xl p-2 text-left">
+            <div class="relative aspect-square overflow-hidden rounded-xl bg-cosmos-950">
+              ${mediaHtml}
+            </div>
+            <div class="px-2 pt-3 pb-1.5">
+              <div class="truncate font-display text-sm font-bold text-moon-100 group-hover:text-sunset-400">${item.title}</div>
+              <div class="mt-0.5 truncate text-xs text-moon-400">${item.caption}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      if (moreBtn) {
+        if (filtered.length > INITIAL_GALLERY_LIMIT) {
+          moreBtn.classList.remove('hidden');
+          moreBtn.innerText = showAllGallery ? 'Show less' : `Show more (${filtered.length - INITIAL_GALLERY_LIMIT})`;
+        } else {
+          moreBtn.classList.add('hidden');
+        }
+      }
+    }
+
+    function openGalleryItem(index) {
+      const filtered = GALLERY_ITEMS.filter(item =>
+        currentGalleryFilter === 'all' ? true : item.type === currentGalleryFilter
+      );
+      const item = filtered[index];
+      if (!item) return;
+
+      const lightbox = document.getElementById('lightbox');
+      const media = document.getElementById('lightbox-media');
+      document.getElementById('lightbox-title').innerText = item.title;
+      document.getElementById('lightbox-caption').innerText = item.caption;
+
+      media.innerHTML = item.type === 'motion'
+        ? `<video src="${item.src}" class="max-h-[78vh] w-auto rounded-xl object-contain" controls autoplay loop playsinline></video>`
+        : `<img src="${item.src}" alt="${item.title}" class="max-h-[78vh] w-auto rounded-xl object-contain" />`;
+
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+    }
+
+    function closeModal() {
+      const lightbox = document.getElementById('lightbox');
+      const media = document.getElementById('lightbox-media');
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+      if (media) media.innerHTML = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    renderGallery();
+  </script>
+</body>
+</html>
