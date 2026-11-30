@@ -52,21 +52,21 @@
 
   <style>
     body {
-      background-color: #070E20;
+      background-color: #070F24;
       color: #F8FAFC;
       position: relative;
       overflow-x: hidden;
     }
 
-    /* Rich deep-blue cosmic night sky synced with the upper sky of Бени_2.jpg */
+    /* Rich deep-blue cosmic night sky visible on both desktop and mobile */
     .night-sky-bg {
       position: fixed;
       inset: 0;
       z-index: -3;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 90% 50% at 50% 0%, #14234B 0%, #0A132B 48%, #050916 100%),
-        linear-gradient(125deg, transparent 22%, rgba(96, 165, 250, 0.05) 45%, rgba(251, 191, 36, 0.04) 55%, transparent 78%);
+        radial-gradient(ellipse 110% 70% at 50% 0%, #1C346B 0%, #0D1A3B 52%, #060C1E 100%),
+        linear-gradient(125deg, transparent 18%, rgba(96, 165, 250, 0.08) 45%, rgba(251, 191, 36, 0.06) 58%, transparent 82%);
     }
 
     /* Subtle diagonal Milky Way stardust band */
@@ -76,32 +76,32 @@
       z-index: -2;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 75% 18% at 35% 32%, rgba(147, 197, 253, 0.07) 0%, transparent 70%),
-        radial-gradient(ellipse 70% 16% at 68% 68%, rgba(253, 230, 138, 0.05) 0%, transparent 70%);
+        radial-gradient(ellipse 85% 24% at 32% 28%, rgba(147, 197, 253, 0.11) 0%, transparent 72%),
+        radial-gradient(ellipse 80% 22% at 70% 66%, rgba(253, 230, 138, 0.08) 0%, transparent 72%);
       transform: rotate(-14deg) scale(1.25);
     }
 
-    /* Dense, rich starfield (multi-sized with warm/cool tints) */
+    /* Dense starfield with crisp contrast for mobile and desktop */
     .starfield-dense {
       position: fixed;
       inset: 0;
       z-index: -1;
       pointer-events: none;
       background-image:
-        radial-gradient(1px 1px at 18px 24px, rgba(255, 255, 255, 0.9), transparent),
-        radial-gradient(1.2px 1.2px at 54px 88px, rgba(226, 232, 240, 0.75), transparent),
-        radial-gradient(1px 1px at 96px 42px, rgba(253, 230, 138, 0.85), transparent),
-        radial-gradient(1.5px 1.5px at 138px 134px, rgba(255, 255, 255, 0.92), transparent),
-        radial-gradient(1px 1px at 182px 68px, rgba(186, 230, 253, 0.85), transparent),
-        radial-gradient(1.2px 1.2px at 224px 176px, rgba(255, 255, 255, 0.8), transparent),
-        radial-gradient(1px 1px at 268px 28px, rgba(255, 255, 255, 0.88), transparent),
-        radial-gradient(1.6px 1.6px at 312px 118px, rgba(253, 224, 71, 0.85), transparent),
-        radial-gradient(1px 1px at 356px 195px, rgba(255, 255, 255, 0.75), transparent),
-        radial-gradient(1.2px 1.2px at 398px 52px, rgba(186, 230, 253, 0.88), transparent),
-        radial-gradient(1px 1px at 442px 146px, rgba(255, 255, 255, 0.82), transparent),
-        radial-gradient(1.5px 1.5px at 486px 84px, rgba(253, 230, 138, 0.82), transparent);
-      background-size: 510px 220px;
-      opacity: 0.92;
+        radial-gradient(1.5px 1.5px at 18px 24px, rgba(255, 255, 255, 0.96), transparent),
+        radial-gradient(1.6px 1.6px at 54px 88px, rgba(226, 232, 240, 0.88), transparent),
+        radial-gradient(1.5px 1.5px at 96px 42px, rgba(253, 230, 138, 0.94), transparent),
+        radial-gradient(1.8px 1.8px at 138px 134px, rgba(255, 255, 255, 0.98), transparent),
+        radial-gradient(1.5px 1.5px at 182px 68px, rgba(186, 230, 253, 0.94), transparent),
+        radial-gradient(1.6px 1.6px at 224px 176px, rgba(255, 255, 255, 0.9), transparent),
+        radial-gradient(1.5px 1.5px at 268px 28px, rgba(255, 255, 255, 0.95), transparent),
+        radial-gradient(1.9px 1.9px at 312px 118px, rgba(253, 224, 71, 0.95), transparent),
+        radial-gradient(1.5px 1.5px at 356px 195px, rgba(255, 255, 255, 0.88), transparent),
+        radial-gradient(1.6px 1.6px at 398px 52px, rgba(186, 230, 253, 0.95), transparent),
+        radial-gradient(1.5px 1.5px at 442px 146px, rgba(255, 255, 255, 0.92), transparent),
+        radial-gradient(1.8px 1.8px at 486px 84px, rgba(253, 230, 138, 0.9), transparent);
+      background-size: 460px 210px;
+      opacity: 1;
     }
 
     .starfield-bright {
@@ -110,14 +110,14 @@
       z-index: -1;
       pointer-events: none;
       background-image:
-        radial-gradient(2px 2px at 72px 64px, rgba(255, 255, 255, 0.98), rgba(255,255,255,0.18) 60%, transparent),
-        radial-gradient(2.2px 2.2px at 235px 155px, rgba(253, 224, 71, 0.92), rgba(253,224,71,0.15) 60%, transparent),
-        radial-gradient(1.8px 1.8px at 410px 48px, rgba(186, 230, 253, 0.95), rgba(186,230,253,0.15) 60%, transparent),
-        radial-gradient(2.2px 2.2px at 565px 210px, rgba(255, 255, 255, 0.95), rgba(255,255,255,0.18) 60%, transparent),
-        radial-gradient(1.8px 1.8px at 725px 96px, rgba(253, 230, 138, 0.9), rgba(253,230,138,0.15) 60%, transparent),
-        radial-gradient(2px 2px at 845px 265px, rgba(255, 255, 255, 0.92), rgba(255,255,255,0.18) 60%, transparent);
-      background-size: 900px 310px;
-      opacity: 0.95;
+        radial-gradient(2.4px 2.4px at 72px 64px, rgba(255, 255, 255, 1), rgba(255,255,255,0.28) 65%, transparent),
+        radial-gradient(2.6px 2.6px at 235px 155px, rgba(253, 224, 71, 0.98), rgba(253,224,71,0.25) 65%, transparent),
+        radial-gradient(2.2px 2.2px at 410px 48px, rgba(186, 230, 253, 1), rgba(186,230,253,0.25) 65%, transparent),
+        radial-gradient(2.5px 2.5px at 565px 210px, rgba(255, 255, 255, 0.98), rgba(255,255,255,0.28) 65%, transparent),
+        radial-gradient(2.2px 2.2px at 725px 96px, rgba(253, 230, 138, 0.96), rgba(253,230,138,0.24) 65%, transparent),
+        radial-gradient(2.4px 2.4px at 845px 265px, rgba(255, 255, 255, 0.96), rgba(255,255,255,0.26) 65%, transparent);
+      background-size: 760px 290px;
+      opacity: 1;
     }
 
     /* Seamless 4-sided banner dissolution (top, bottom, left, right) into the starry sky */
@@ -134,7 +134,7 @@
     }
 
     .glass-card {
-      background: rgba(12, 21, 44, 0.72);
+      background: rgba(12, 21, 44, 0.62);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(251, 191, 36, 0.18);
@@ -219,12 +219,12 @@
   </header>
 
   <!-- Hero Section -->
-  <section class="relative overflow-hidden pt-2 pb-16 sm:pt-4 sm:pb-24">
-    <div class="mx-auto max-w-7xl px-2 sm:px-6">
+  <section class="relative overflow-hidden pt-2 pb-14 sm:pt-4 sm:pb-24">
+    <div class="mx-auto max-w-7xl px-3 sm:px-6">
       
       <!-- Seamless 4-Sided Borderless Banner Melting Into the Starry Sky -->
-      <div class="seamless-banner-wrap relative mx-auto mb-4 max-w-6xl overflow-hidden">
-        <div class="aspect-[21/7.2] w-full overflow-hidden">
+      <div class="seamless-banner-wrap relative mx-auto mb-3 max-w-6xl overflow-hidden sm:mb-4">
+        <div class="aspect-[21/8.5] w-full overflow-hidden sm:aspect-[21/7.2]">
           <img 
             src="Бени_2.jpg" 
             alt="Moonkey CTO Cosmic Horizon" 
@@ -239,22 +239,22 @@
       </div>
 
       <!-- Hero Copy & Contract Box -->
-      <div class="relative z-10 mx-auto -mt-4 max-w-3xl px-2 text-center sm:-mt-8">
+      <div class="relative z-10 mx-auto -mt-2 max-w-3xl px-2 text-center sm:-mt-8">
 
-        <h1 class="font-display text-4xl font-bold leading-tight tracking-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.75)] sm:text-5xl md:text-6xl">
+        <h1 class="font-display text-3xl font-bold leading-tight tracking-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.75)] sm:text-5xl md:text-6xl">
           <span class="text-gradient-gold">The moon is the destination.<br />The community is the key.</span>
         </h1>
 
-        <p class="mx-auto mt-10 max-w-2xl text-base leading-relaxed text-moon-200/90 sm:mt-12 sm:text-lg">
+        <p class="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-moon-200/90 sm:mt-12 sm:text-lg">
           Built on Solana. Owned by the community.
         </p>
 
         <!-- Contract Address Copy Bar -->
-        <div class="mx-auto mt-8 max-w-xl">
-          <div class="flex flex-col items-center justify-between gap-3 rounded-xl border border-sunset-400/35 bg-cosmos-900/85 p-2.5 pl-4 shadow-gold-soft backdrop-blur-md sm:flex-row">
-            <div class="flex items-center gap-2 overflow-hidden text-left">
-              <span class="shrink-0 font-mono text-xs font-semibold uppercase text-sunset-400">CA:</span>
-              <code id="ca-text" class="truncate font-mono text-xs text-moon-100 sm:text-sm">BRZ5aeJCDuruA42V1CntqKvofa2G7DS3yyxx1pZEpump</code>
+        <div class="mx-auto mt-5 max-w-xl sm:mt-8">
+          <div class="flex flex-col items-center justify-between gap-2.5 rounded-xl border border-sunset-400/35 bg-cosmos-900/75 p-2.5 px-3 shadow-gold-soft backdrop-blur-md sm:flex-row sm:gap-3 sm:pl-4">
+            <div class="flex w-full items-center gap-2 overflow-hidden text-left">
+              <span class="shrink-0 font-mono text-[11px] font-semibold uppercase text-sunset-400 sm:text-xs">CA:</span>
+              <code id="ca-text" class="truncate font-mono text-[11px] text-moon-100 sm:text-sm">BRZ5aeJCDuruA42V1CntqKvofa2G7DS3yyxx1pZEpump</code>
             </div>
             <button 
               onclick="copyCA()" 
@@ -264,18 +264,18 @@
               Copy CA
             </button>
           </div>
-          <p id="copy-feedback" class="mt-2 h-4 font-mono text-xs text-sunset-300 opacity-0 transition-opacity duration-200">
+          <p id="copy-feedback" class="mt-1.5 h-4 font-mono text-xs text-sunset-300 opacity-0 transition-opacity duration-200 sm:mt-2">
             Contract address copied to clipboard!
           </p>
         </div>
 
         <!-- Primary Hero Buttons (Buy on Jupiter & Chart) -->
-        <div class="mx-auto mt-6 flex max-w-md flex-col items-stretch justify-center gap-3 sm:max-w-none sm:flex-row sm:items-center sm:gap-3.5">
+        <div class="mx-auto mt-3 grid max-w-md grid-cols-2 gap-2.5 sm:mt-6 sm:flex sm:max-w-none sm:items-center sm:justify-center sm:gap-3.5">
           <a
             href="https://jup.ag/tokens/BRZ5aeJCDuruA42V1CntqKvofa2G7DS3yyxx1pZEpump"
             target="_blank"
             rel="noopener noreferrer"
-            class="w-full rounded-xl bg-gradient-to-r from-sunset-500 to-sunset-400 px-6 py-3 font-display text-sm font-bold text-cosmos-950 shadow-gold-glow transition hover:brightness-110 sm:w-auto"
+            class="w-full rounded-xl bg-gradient-to-r from-sunset-500 to-sunset-400 px-4 py-3 text-center font-display text-sm font-bold text-cosmos-950 shadow-gold-glow transition hover:brightness-110 sm:w-auto sm:px-6"
           >
             Buy on Jupiter
           </a>
@@ -283,7 +283,7 @@
             href="https://dexscreener.com/solana/BRZ5aeJCDuruA42V1CntqKvofa2G7DS3yyxx1pZEpump"
             target="_blank"
             rel="noopener noreferrer"
-            class="w-full rounded-xl border border-white/15 bg-cosmos-900/80 px-6 py-3 font-display text-sm font-semibold text-moon-100 backdrop-blur-md transition hover:border-sunset-400/50 hover:bg-cosmos-800 sm:w-auto"
+            class="w-full rounded-xl border border-white/15 bg-cosmos-900/75 px-4 py-3 text-center font-display text-sm font-semibold text-moon-100 backdrop-blur-md transition hover:border-sunset-400/50 hover:bg-cosmos-800 sm:w-auto sm:px-6"
           >
             Chart
           </a>
