@@ -492,23 +492,7 @@
       </div>
 
       <div class="mt-10">
-        <div class="flex flex-col md:flex-row gap-6 justify-center items-start px-4">
-          <div class="w-full max-w-sm">
-            <blockquote class="twitter-tweet" data-theme="dark">
-              <p lang="en" dir="ltr">from the trenches to the promised land.</p>
-              — Moonkey (@OGMoonkey)
-              <a href="https://x.com/OGMoonkey/status/2127093097641521561">November 29, 2026</a>
-            </blockquote>
-          </div>
-
-          <div class="w-full max-w-sm">
-            <blockquote class="twitter-tweet" data-theme="dark">
-              <p lang="en" dir="ltr">the trenches never close.</p>
-              — Moonkey (@OGMoonkey)
-              <a href="https://x.com/OGMoonkey/status/2126900576923664590">November 29, 2026</a>
-            </blockquote>
-          </div>
-        </div>
+        <div id="x-posts-container" class="flex flex-col md:flex-row gap-6 justify-center items-start px-4"></div>
         <script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
       </div>
     </div>
@@ -580,6 +564,41 @@
   </div>
 
   <script>
+    // =========================================================
+    // НАСТРОЙКА ПОСТОВ X (меняй только ссылки здесь)
+    // =========================================================
+    const X_POSTS = [
+      {
+        url: "https://x.com/OGMoonkey/status/2127093097641521561",
+        text: "from the trenches to the promised land.",
+        date: "November 29, 2026"
+      },
+      {
+        url: "https://x.com/OGMoonkey/status/2127445345009537458",
+        text: "Moonkey post",
+        date: "November 30, 2026"
+      }
+    ];
+
+    function renderXPosts() {
+      const container = document.getElementById('x-posts-container');
+      if (!container) return;
+
+      container.innerHTML = X_POSTS.map(post => `
+        <div class="w-full max-w-sm">
+          <blockquote class="twitter-tweet" data-theme="dark">
+            <p lang="en" dir="ltr">${post.text}</p>
+            — Moonkey (@OGMoonkey)
+            <a href="${post.url}">${post.date}</a>
+          </blockquote>
+        </div>
+      `).join('');
+
+      if (window.twttr && window.twttr.widgets) {
+        window.twttr.widgets.load(container);
+      }
+    }
+
     const INITIAL_GALLERY_LIMIT = 8;
     let currentGalleryFilter = 'all';
     let showAllGallery = false;
@@ -976,10 +995,7 @@
       );
       const visible = showAllGallery ? filtered : filtered.slice(0, INITIAL_GALLERY_LIMIT);
 
-      // Pause any videos currently in grid before rearranging
       grid.querySelectorAll('video').forEach((v) => v.pause());
-
-      // Swap visible cards without destroying cached media elements
       grid.replaceChildren(...visible.map(getOrCreateGalleryCard));
 
       initGalleryVideoObserver();
@@ -1022,6 +1038,7 @@
       if (e.key === 'Escape') closeModal();
     });
 
+    renderXPosts();
     renderGallery();
   </script>
 </body>
