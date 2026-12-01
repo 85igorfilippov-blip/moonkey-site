@@ -508,12 +508,23 @@
       </h2>
 
       <div class="mt-8 grid gap-5 md:grid-cols-3">
-        <div class="glass-card rounded-2xl p-6">
-          <div class="font-mono text-xs font-semibold text-sunset-400">01</div>
-          <h3 class="mt-2 font-display text-base font-bold text-moon-100">Copy the CA</h3>
-          <p class="mt-1.5 text-sm leading-relaxed text-moon-200/80">
-            Copy the address above.
-          </p>
+        <div class="glass-card flex flex-col justify-between rounded-2xl p-6">
+          <div>
+            <div class="font-mono text-xs font-semibold text-sunset-400">01</div>
+            <h3 class="mt-2 font-display text-base font-bold text-moon-100">Copy the CA</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-moon-200/80">
+              Copy the contract address to your clipboard.
+            </p>
+          </div>
+          <div class="mt-4">
+            <button
+              type="button"
+              onclick="copyCA(this)"
+              class="rounded-lg border border-sunset-400/40 bg-sunset-500/15 px-3.5 py-2 font-display text-xs font-semibold text-sunset-300 transition hover:border-sunset-400 hover:bg-sunset-500/25 active:scale-95"
+            >
+              Copy CA
+            </button>
+          </div>
         </div>
 
         <div class="glass-card rounded-2xl p-6">
@@ -548,13 +559,13 @@
 
   <!-- Footer -->
   <footer class="relative border-t border-white/10 bg-cosmos-950/85 py-8 sm:py-10 backdrop-blur-md">
-    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
-      <div class="flex items-center gap-2.5">
+    <div class="mx-auto flex max-w-6xl flex-row flex-wrap items-center justify-between gap-x-4 gap-y-3 px-4 sm:px-6">
+      <div class="flex shrink-0 items-center gap-2.5">
         <img src="4RooD6-l_400x400.jpg" alt="$MOONKEY" class="h-8 w-8 rounded-full object-cover ring-1 ring-sunset-400/50" />
         <span class="font-display text-sm font-bold text-moon-100">$MOONKEY</span>
       </div>
 
-      <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs font-medium text-moon-400">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-2 sm:gap-6 text-[11px] sm:text-xs font-medium text-moon-400">
         <a href="https://x.com/OGMoonkey" target="_blank" rel="noopener noreferrer" class="whitespace-nowrap transition hover:text-sunset-400">X</a>
         <a href="https://t.me/OGMoonkey" target="_blank" rel="noopener noreferrer" class="whitespace-nowrap transition hover:text-sunset-400">Telegram</a>
         <a href="https://dexscreener.com/solana/BRZ5aeJCDuruA42V1CntqKvofa2G7DS3yyxx1pZEpump" target="_blank" rel="noopener noreferrer" class="whitespace-nowrap transition hover:text-sunset-400">Dexscreener</a>
@@ -879,16 +890,18 @@
       }
     ];
 
-    function copyCA() {
+    function copyCA(triggerBtn) {
       const caText = document.getElementById('ca-text').innerText.trim();
       navigator.clipboard.writeText(caText).then(() => {
-        const btn = document.getElementById('copy-btn');
+        const heroBtn = document.getElementById('copy-btn');
         const feedback = document.getElementById('copy-feedback');
-        btn.innerText = 'Copied!';
-        feedback.classList.remove('opacity-0');
+        if (heroBtn) heroBtn.innerText = 'Copied!';
+        if (feedback) feedback.classList.remove('opacity-0');
+        if (triggerBtn) triggerBtn.innerText = 'Copied!';
         setTimeout(() => {
-          btn.innerText = 'Copy CA';
-          feedback.classList.add('opacity-0');
+          if (heroBtn) heroBtn.innerText = 'Copy CA';
+          if (feedback) feedback.classList.add('opacity-0');
+          if (triggerBtn) triggerBtn.innerText = 'Copy CA';
         }, 2200);
       });
     }
