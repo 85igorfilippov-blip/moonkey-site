@@ -514,23 +514,19 @@
       </h2>
 
       <div class="mt-8 grid gap-5 md:grid-cols-3">
-        <div class="glass-card flex flex-col justify-between rounded-2xl p-6">
-          <div>
-            <div class="font-mono text-xs font-semibold text-sunset-400">01</div>
-            <h3 class="mt-2 font-display text-base font-bold text-moon-100">Copy the CA</h3>
-            <p class="mt-1.5 text-sm leading-relaxed text-moon-200/80">
-              Copy the contract address to your clipboard.
-            </p>
-          </div>
-          <div class="mt-4">
-            <button
-              type="button"
-              onclick="copyCA(this)"
-              class="rounded-lg border border-sunset-400/40 bg-sunset-500/15 px-3.5 py-2 font-display text-xs font-semibold text-sunset-300 transition hover:border-sunset-400 hover:bg-sunset-500/25 active:scale-95"
-            >
-              Copy CA
-            </button>
-          </div>
+        <div
+          role="button"
+          tabindex="0"
+          onclick="copyCA(this)"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();copyCA(this);}"
+          aria-label="Copy the CA"
+          class="glass-card cursor-pointer rounded-2xl p-6 text-left active:scale-[0.99]"
+        >
+          <div class="font-mono text-xs font-semibold text-sunset-400">01</div>
+          <h3 class="mt-2 font-display text-base font-bold text-moon-100">Copy the CA</h3>
+          <p data-step-copy-status class="mt-1.5 text-sm leading-relaxed text-moon-200/80">
+            Tap to copy the contract address.
+          </p>
         </div>
 
         <div class="glass-card rounded-2xl p-6">
@@ -895,18 +891,25 @@
       }
     ];
 
-    function copyCA(triggerBtn) {
+    function copyCA(stepCard) {
       const caText = document.getElementById('ca-text').innerText.trim();
       navigator.clipboard.writeText(caText).then(() => {
         const heroBtn = document.getElementById('copy-btn');
         const feedback = document.getElementById('copy-feedback');
         if (heroBtn) heroBtn.innerText = 'Copied!';
         if (feedback) feedback.classList.remove('opacity-0');
-        if (triggerBtn) triggerBtn.innerText = 'Copied!';
+
+        const statusEl = stepCard ? stepCard.querySelector('[data-step-copy-status]') : null;
+        const prevStatus = statusEl ? statusEl.dataset.defaultText || statusEl.innerText : '';
+        if (statusEl) {
+          if (!statusEl.dataset.defaultText) statusEl.dataset.defaultText = statusEl.innerText;
+          statusEl.innerText = 'Contract address copied.';
+        }
+
         setTimeout(() => {
           if (heroBtn) heroBtn.innerText = 'Copy CA';
           if (feedback) feedback.classList.add('opacity-0');
-          if (triggerBtn) triggerBtn.innerText = 'Copy CA';
+          if (statusEl && prevStatus) statusEl.innerText = prevStatus;
         }, 2200);
       });
     }
