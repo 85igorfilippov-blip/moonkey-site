@@ -442,15 +442,15 @@
         </div>
       </div>
 
-      <p class="mt-8 text-center font-mono text-xs text-moon-400 sm:text-sm">
-        <a href="https://solscan.io/token/BRZ5aeJCDuruA42V1CntqKvofa2G7DS3yyxx1pZEpump" target="_blank" rel="noopener noreferrer" class="underline decoration-white/20 underline-offset-4 transition hover:text-sunset-400 hover:decoration-sunset-400/60">Solscan</a>
-        <span class="mx-2 text-moon-400/50">·</span>
-        <a href="https://dexscreener.com/solana/BRZ5aeJCDuruA42V1CntqKvofa2G7DS3yyxx1pZEpump" target="_blank" rel="noopener noreferrer" class="underline decoration-white/20 underline-offset-4 transition hover:text-sunset-400 hover:decoration-sunset-400/60">DexScreener</a>
-        <span class="mx-2 text-moon-400/50">·</span>
-        <a href="https://rugcheck.xyz/tokens/BRZ5aeJCDuruA42V1CntqKvofa2G7DS3yyxx1pZEpump" target="_blank" rel="noopener noreferrer" class="underline decoration-white/20 underline-offset-4 transition hover:text-sunset-400 hover:decoration-sunset-400/60">RugCheck</a>
-        <span class="mx-2 text-moon-400/50">·</span>
-        <a href="https://pump.fun/coin/BRZ5aeJCDuruA42V1CntqKvofa2G7DS3yyxx1pZEpump" target="_blank" rel="noopener noreferrer" class="underline decoration-white/20 underline-offset-4 transition hover:text-sunset-400 hover:decoration-sunset-400/60">Pump.fun</a>
-      </p>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-2 font-mono text-[11px] text-moon-400 sm:gap-x-3 sm:text-sm">
+        <a href="https://solscan.io/token/BRZ5aeJCDuruA42V1CntqKvofa2G7DS3yyxx1pZEpump" target="_blank" rel="noopener noreferrer" class="whitespace-nowrap underline decoration-white/20 underline-offset-4 transition hover:text-sunset-400 hover:decoration-sunset-400/60">Solscan</a>
+        <span class="text-moon-400/45" aria-hidden="true">·</span>
+        <a href="https://dexscreener.com/solana/BRZ5aeJCDuruA42V1CntqKvofa2G7DS3yyxx1pZEpump" target="_blank" rel="noopener noreferrer" class="whitespace-nowrap underline decoration-white/20 underline-offset-4 transition hover:text-sunset-400 hover:decoration-sunset-400/60">DexScreener</a>
+        <span class="text-moon-400/45" aria-hidden="true">·</span>
+        <a href="https://rugcheck.xyz/tokens/BRZ5aeJCDuruA42V1CntqKvofa2G7DS3yyxx1pZEpump" target="_blank" rel="noopener noreferrer" class="whitespace-nowrap underline decoration-white/20 underline-offset-4 transition hover:text-sunset-400 hover:decoration-sunset-400/60">RugCheck</a>
+        <span class="text-moon-400/45" aria-hidden="true">·</span>
+        <a href="https://pump.fun/coin/BRZ5aeJCDuruA42V1CntqKvofa2G7DS3yyxx1pZEpump" target="_blank" rel="noopener noreferrer" class="whitespace-nowrap underline decoration-white/20 underline-offset-4 transition hover:text-sunset-400 hover:decoration-sunset-400/60">Pump.fun</a>
+      </div>
     </div>
   </section>
 
@@ -1041,12 +1041,40 @@
           video.playsInline = true;
           video.preload = 'auto';
 
+          const muteBtn = document.createElement('button');
+          muteBtn.type = 'button';
+          muteBtn.ariaLabel = 'Unmute video';
+          muteBtn.className = 'absolute right-3 top-3 z-20 inline-flex items-center gap-1.5 rounded-lg border border-sunset-400/50 bg-cosmos-950/85 px-2.5 py-1.5 font-mono text-[11px] font-semibold text-sunset-300 shadow-lg backdrop-blur-md transition hover:border-sunset-400 hover:bg-cosmos-900';
+          muteBtn.innerHTML = `
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+              <line x1="23" y1="9" x2="17" y2="15"/>
+              <line x1="17" y1="9" x2="23" y2="15"/>
+            </svg>
+            <span>Unmute</span>
+          `;
+
+          muteBtn.onclick = (e) => {
+            e.stopPropagation();
+            video.muted = false;
+            video.volume = 1;
+            video.play().catch(() => {});
+            muteBtn.remove();
+          };
+
+          video.addEventListener('volumechange', () => {
+            if (!video.muted && muteBtn.isConnected) {
+              muteBtn.remove();
+            }
+          });
+
           const hideLoader = () => loader.remove();
           video.addEventListener('playing', hideLoader, { once: true });
           video.addEventListener('canplay', hideLoader, { once: true });
 
           media.appendChild(loader);
           media.appendChild(video);
+          media.appendChild(muteBtn);
 
           const playPromise = video.play();
           if (playPromise && typeof playPromise.catch === 'function') {
