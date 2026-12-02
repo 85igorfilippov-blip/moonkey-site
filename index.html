@@ -331,7 +331,7 @@
         <!-- Origin Narrative -->
         <div class="max-w-lg lg:col-span-7 lg:max-w-none">
           <h2 class="mb-4 font-display text-3xl font-bold tracking-tight text-moon-100 sm:mb-8 sm:text-4xl">
-            The Origin
+            How It Started
           </h2>
 
           <p class="text-[15px] font-medium leading-7 text-moon-100 sm:text-xl sm:leading-relaxed">
@@ -436,16 +436,16 @@
           <div class="font-mono text-xl font-bold tracking-tight text-sunset-400 sm:text-[26px]">100% Fees</div>
           <h3 class="mt-2.5 font-display text-base font-bold text-moon-100 sm:mt-3 sm:text-lg">Auto SOL Rewards</h3>
           <p class="mt-2.5 text-sm leading-relaxed text-moon-200/85">
-            All creator fees go straight to holders. Automatically.
+            Creator fees route straight to holders automatically, with no manual claims.
           </p>
         </div>
 
         <!-- Fact 5 -->
         <div class="glass-card rounded-2xl p-7">
-          <div class="font-mono text-xl font-bold tracking-tight text-sunset-400 sm:text-[26px]">Paid Out</div>
-          <h3 class="mt-2.5 font-display text-base font-bold text-moon-100 sm:mt-3 sm:text-lg">SOL Rewards to Holders</h3>
+          <div class="font-mono text-xl font-bold tracking-tight text-sunset-400 sm:text-[26px]">200+ SOL</div>
+          <h3 class="mt-2.5 font-display text-base font-bold text-moon-100 sm:mt-3 sm:text-lg">Distributed to Holders</h3>
           <p class="mt-2.5 text-sm leading-relaxed text-moon-200/85">
-            Creator fees keep flowing to holders in SOL as volume moves.
+            Already sent to holders, with more flowing automatically as volume picks up.
           </p>
         </div>
 
@@ -454,7 +454,7 @@
           <div class="font-mono text-xl font-bold tracking-tight text-sunset-400 sm:text-[26px]">70+ Days</div>
           <h3 class="mt-2.5 font-display text-base font-bold text-moon-100 sm:mt-3 sm:text-lg">Average Hold Time</h3>
           <p class="mt-2.5 text-sm leading-relaxed text-moon-200/85">
-            Holders stick around for over 70 days. Built for patience, not a quick exit.
+            Long-term conviction over quick flips. Built for patience, not a fast exit.
           </p>
         </div>
       </div>
@@ -512,7 +512,6 @@
 
       <div class="mt-10">
         <div id="x-posts-container" class="flex flex-col md:flex-row gap-6 justify-center items-start px-4"></div>
-        <script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
       </div>
     </div>
   </section>
@@ -610,14 +609,10 @@
     // =========================================================
     const X_POSTS = [
       {
-        url: "https://x.com/OGMoonkey/status/2127093097641521561",
-        text: "from the trenches to the promised land.",
-        date: "November 29, 2026"
+        url: "https://x.com/OGMoonkey/status/2127093097641521561"
       },
       {
-        url: "https://x.com/OGMoonkey/status/2127445345009537458",
-        text: "in a world full of snakes. find yourself a loyal dog. loyalty is everything!",
-        date: "November 30, 2026"
+        url: "https://x.com/OGMoonkey/status/2127445345009537458"
       }
     ];
 
@@ -628,9 +623,7 @@
       container.innerHTML = X_POSTS.map(post => `
         <div class="w-full max-w-sm">
           <blockquote class="twitter-tweet" data-theme="dark">
-            <p lang="en" dir="ltr">${post.text}</p>
-            — Moonkey (@OGMoonkey)
-            <a href="${post.url}">${post.date}</a>
+            <a href="${post.url}">View post on X (@OGMoonkey)</a>
           </blockquote>
         </div>
       `).join('');
@@ -988,7 +981,7 @@
       } else {
         const img = document.createElement('img');
         img.src = item.src;
-        img.alt = '';
+        img.alt = item.title;
         img.decoding = 'async';
         img.className = 'h-full w-full object-cover opacity-0 transition duration-500 group-hover:scale-105';
         img.addEventListener('load', () => {
@@ -1163,5 +1156,7 @@
     renderXPosts();
     renderGallery();
   </script>
+
+  <script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
 </body>
 </html>
