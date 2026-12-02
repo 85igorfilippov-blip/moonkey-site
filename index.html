@@ -746,7 +746,7 @@
       if (item.type === 'motion') {
         const video = document.createElement('video');
         video.src = item.src;
-        video.className = 'h-full w-full object-cover opacity-0 transition duration-500 group-hover:scale-105';
+        video.className = 'h-full w-full object-cover transition duration-500 group-hover:scale-105';
         video.loop = true;
         video.muted = true;
         video.playsInline = true;
@@ -837,6 +837,7 @@
         if (v.closest('#lightbox')) return;
         if (!v.getAttribute('src') && v.dataset.savedSrc) {
           v.src = v.dataset.savedSrc;
+          v.load();
           if (v.autoplay) {
             v.play().catch(() => {});
           }
