@@ -418,7 +418,7 @@
           <div class="font-mono text-xl font-bold tracking-tight text-sunset-400 sm:text-[26px]">Burned</div>
           <h3 class="mt-2.5 font-display text-base font-bold text-moon-100 sm:mt-3 sm:text-lg">Locked Liquidity</h3>
           <p class="mt-2.5 text-sm leading-relaxed text-moon-200/85">
-            Liquidity is burned forever. No one can pull it.
+            Liquidity is burned forever. No one can pull it
           </p>
         </div>
 
@@ -445,7 +445,7 @@
           <div class="font-mono text-xl font-bold tracking-tight text-sunset-400 sm:text-[26px]">200+ SOL</div>
           <h3 class="mt-2.5 font-display text-base font-bold text-moon-100 sm:mt-3 sm:text-lg">Distributed to Holders</h3>
           <p class="mt-2.5 text-sm leading-relaxed text-moon-200/85">
-            Already sent to holders, with more flowing automatically as volume picks up.
+            Already sent to holders, with more flowing automatically as volume grows.
           </p>
         </div>
 
@@ -603,6 +603,7 @@
         <div>
           <div id="lightbox-title" class="font-display text-sm font-bold text-moon-100"></div>
           <div id="lightbox-caption" class="mt-0.5 text-xs text-moon-400"></div>
+          <a id="lightbox-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="mt-1 hidden inline-block font-mono text-[11px] text-sunset-300 underline underline-offset-4 hover:text-sunset-400">Open video directly</a>
         </div>
         <button onclick="closeModal()" class="shrink-0 rounded-lg bg-white/10 px-3 py-1.5 text-xs font-semibold text-moon-200 hover:bg-white/20">Close</button>
       </div>
@@ -972,7 +973,7 @@
         video.loop = true;
         video.muted = true;
         video.playsInline = true;
-        video.preload = 'metadata';
+        video.preload = 'none';
 
         const revealVideo = () => {
           video.classList.remove('opacity-0');
@@ -981,7 +982,7 @@
 
         video.addEventListener('loadeddata', revealVideo, { once: true });
         video.addEventListener('error', revealVideo, { once: true });
-        setTimeout(revealVideo, 2500);
+        setTimeout(revealVideo, 800);
 
         const badge = document.createElement('span');
         badge.className = 'absolute left-2 top-2 sm:left-2.5 sm:top-2.5 rounded-md bg-cosmos-950/80 px-1.5 py-0.5 sm:px-2 font-mono text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-sunset-400 ring-1 ring-sunset-400/30';
@@ -1022,23 +1023,10 @@
       return btn;
     }
 
-    let galleryVideoObserver = null;
-
     function initGalleryVideoObserver() {
-      if (galleryVideoObserver) galleryVideoObserver.disconnect();
-      galleryVideoObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          const video = entry.target;
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
-            video.play().catch(() => {});
-          } else {
-            video.pause();
-          }
-        });
-      }, { threshold: [0, 0.5] });
-
+      // Keep grid videos paused on mobile and desktop to avoid bandwidth/decoder contention
       document.querySelectorAll('#gallery-grid video').forEach((video) => {
-        galleryVideoObserver.observe(video);
+        video.pause();
       });
     }
 
@@ -1070,13 +1058,22 @@
     function openGalleryByItem(item) {
       if (!item) return;
 
-      // Pause inline gallery videos so modal playback gets priority
       document.querySelectorAll('#gallery-grid video').forEach((v) => v.pause());
 
       const lightbox = document.getElementById('lightbox');
       const media = document.getElementById('lightbox-media');
+      const directLink = document.getElementById('lightbox-direct-link');
       document.getElementById('lightbox-title').innerText = item.title;
       document.getElementById('lightbox-caption').innerText = item.caption;
+
+      if (directLink) {
+        if (item.type === 'motion') {
+          directLink.href = item.src;
+          directLink.classList.remove('hidden');
+        } else {
+          directLink.classList.add('hidden');
+        }
+      }
 
       if (media) {
         media.innerHTML = '';
@@ -1093,7 +1090,7 @@
           video.loop = true;
           video.muted = true;
           video.playsInline = true;
-          video.preload = 'metadata';
+          video.preload = 'auto';
 
           const muteBtn = document.createElement('button');
           muteBtn.type = 'button';
@@ -1127,12 +1124,13 @@
           video.addEventListener('loadeddata', hideLoader, { once: true });
           video.addEventListener('playing', hideLoader, { once: true });
           video.addEventListener('canplay', hideLoader, { once: true });
-          setTimeout(hideLoader, 1800);
+          setTimeout(hideLoader, 1500);
 
           media.appendChild(loader);
           media.appendChild(video);
           media.appendChild(muteBtn);
 
+          video.load();
           const playPromise = video.play();
           if (playPromise && typeof playPromise.catch === 'function') {
             playPromise.catch(() => {});
@@ -1153,6 +1151,7 @@
     function closeModal() {
       const lightbox = document.getElementById('lightbox');
       const media = document.getElementById('lightbox-media');
+      const directLink = document.getElementById('lightbox-direct-link');
       if (media) {
         media.querySelectorAll('video').forEach((v) => {
           v.pause();
@@ -1160,6 +1159,10 @@
           v.load();
         });
         media.innerHTML = '';
+      }
+      if (directLink) {
+        directLink.classList.add('hidden');
+        directLink.href = '#';
       }
       lightbox.classList.add('hidden');
       lightbox.classList.remove('flex');
