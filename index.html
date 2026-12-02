@@ -730,9 +730,11 @@
       }
     }
 
-    function getOrCreateGalleryCard(item) {
-      if (galleryCardCache.has(item.src)) {
-        return galleryCardCache.get(item.src);
+    function getOrCreateGalleryCard(item, index = 0) {
+      const useLiteVideoCard = item.type === 'motion' && index >= INITIAL_GALLERY_LIMIT;
+      const cacheKey = `${item.src}::${useLiteVideoCard ? 'lite' : 'full'}`;
+      if (galleryCardCache.has(cacheKey)) {
+        return galleryCardCache.get(cacheKey);
       }
 
       const btn = document.createElement('button');
@@ -743,14 +745,37 @@
       const frame = document.createElement('div');
       frame.className = 'media-skeleton relative aspect-square overflow-hidden rounded-xl bg-cosmos-950';
 
-      if (item.type === 'motion') {
+      if (item.type === 'motion' && useLiteVideoCard) {
+        frame.classList.remove('media-skeleton');
+        frame.className = 'relative flex aspect-square flex-col items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-cosmos-900 via-cosmos-950 to-cosmos-800 p-4 text-center';
+
+        const playCircle = document.createElement('div');
+        playCircle.className = 'flex h-11 w-11 items-center justify-center rounded-full border border-sunset-400/45 bg-cosmos-950/85 text-sunset-300 shadow-gold-soft transition duration-300 group-hover:scale-105 group-hover:border-sunset-400';
+        playCircle.innerHTML = `
+          <svg class="ml-0.5 h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+        `;
+
+        const hint = document.createElement('span');
+        hint.className = 'mt-2.5 font-mono text-[10px] uppercase tracking-wider text-moon-400 group-hover:text-sunset-300';
+        hint.textContent = 'Tap to play';
+
+        const badge = document.createElement('span');
+        badge.className = 'absolute left-2 top-2 sm:left-2.5 sm:top-2.5 rounded-md bg-cosmos-950/80 px-1.5 py-0.5 sm:px-2 font-mono text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-sunset-400 ring-1 ring-sunset-400/30';
+        badge.textContent = 'Video';
+
+        frame.appendChild(playCircle);
+        frame.appendChild(hint);
+        frame.appendChild(badge);
+      } else if (item.type === 'motion') {
         const video = document.createElement('video');
         video.src = item.src;
         video.className = 'h-full w-full object-cover transition duration-500 group-hover:scale-105';
         video.loop = true;
         video.muted = true;
         video.playsInline = true;
-        video.preload = 'none';
+        video.preload = 'metadata';
 
         const revealVideo = () => {
           video.classList.remove('opacity-0');
@@ -794,7 +819,7 @@
 
       btn.appendChild(frame);
       btn.appendChild(meta);
-      galleryCardCache.set(item.src, btn);
+      galleryCardCache.set(cacheKey, btn);
       return btn;
     }
 
@@ -805,18 +830,13 @@
       galleryVideoObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           const video = entry.target;
-          if (!video.src) return;
-          if (entry.isIntersecting) {
-            if (video.preload === 'none') {
-              video.preload = 'metadata';
-              video.load();
-            }
+          if (entry.isIntersecting && video.src) {
             video.play().catch(() => {});
           } else {
             video.pause();
           }
         });
-      }, { threshold: 0.1, rootMargin: '250px 0px' });
+      }, { threshold: 0.1 });
 
       document.querySelectorAll('#gallery-grid video').forEach((video) => {
         galleryVideoObserver.observe(video);
@@ -862,7 +882,7 @@
       const visible = showAllGallery ? filtered : filtered.slice(0, INITIAL_GALLERY_LIMIT);
 
       grid.querySelectorAll('video').forEach((v) => v.pause());
-      grid.replaceChildren(...visible.map(getOrCreateGalleryCard));
+      grid.replaceChildren(...visible.map((item, idx) => getOrCreateGalleryCard(item, idx)));
       resumeBackgroundVideos();
 
       if (moreBtn) {
