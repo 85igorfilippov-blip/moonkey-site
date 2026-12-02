@@ -595,7 +595,7 @@
   </footer>
 
   <!-- Lightbox Modal for Gallery -->
-  <div id="lightbox" onclick="closeModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-cosmos-950/90 p-4 backdrop-blur-md">
+  <div id="lightbox" onclick="closeModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-cosmos-950/95 p-4">
     <div onclick="event.stopPropagation()" class="relative w-full max-w-3xl overflow-hidden rounded-2xl border border-sunset-400/30 bg-cosmos-900 p-3 shadow-2xl">
       <div id="lightbox-media" class="relative flex min-h-[220px] items-center justify-center overflow-hidden rounded-xl bg-cosmos-950"></div>
       <div class="mt-3 flex items-center justify-between gap-4 px-2">
@@ -803,7 +803,6 @@
             if (!video.src && video.dataset.src) {
               video.src = video.dataset.src;
               video.preload = 'metadata';
-              video.load();
             }
             video.play().catch(() => {});
           } else {
@@ -865,17 +864,16 @@
         media.innerHTML = '';
         if (item.type === 'motion') {
           const video = document.createElement('video');
-          video.src = item.src;
           video.className = 'max-h-[78vh] w-auto rounded-xl object-contain';
           video.controls = true;
           video.autoplay = true;
           video.loop = true;
           video.muted = true;
           video.playsInline = true;
-          video.preload = 'auto';
+          video.preload = 'metadata';
+          video.src = item.src;
 
           media.appendChild(video);
-          video.load();
           video.play().catch(() => {});
         } else {
           const img = document.createElement('img');
@@ -898,7 +896,6 @@
         media.querySelectorAll('video').forEach((v) => {
           v.pause();
           v.removeAttribute('src');
-          v.load();
         });
         media.innerHTML = '';
       }
