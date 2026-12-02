@@ -149,7 +149,6 @@
       -webkit-text-fill-color: transparent;
     }
 
-    /* Smooth shimmer while media loads for the first time */
     .media-skeleton {
       background: linear-gradient(110deg, #091126 30%, #132248 50%, #091126 70%);
       background-size: 200% 100%;
@@ -611,16 +610,9 @@
   </div>
 
   <script>
-    // =========================================================
-    // НАСТРОЙКА ПОСТОВ X (меняй только ссылки здесь)
-    // =========================================================
     const X_POSTS = [
-      {
-        url: "https://x.com/OGMoonkey/status/2127093097641521561"
-      },
-      {
-        url: "https://x.com/OGMoonkey/status/2127445345009537458"
-      }
+      { url: "https://x.com/OGMoonkey/status/2127093097641521561" },
+      { url: "https://x.com/OGMoonkey/status/2127445345009537458" }
     ];
 
     function renderXPosts() {
@@ -643,267 +635,51 @@
     const INITIAL_GALLERY_LIMIT = 8;
     let currentGalleryFilter = 'all';
     let showAllGallery = false;
-    const galleryCardCache = new Map();
 
     const GALLERY_ITEMS = [
-      {
-        "type": "motion",
-        "src": "pavBIbFcGeed931A.mp4",
-        "title": "Before Launch",
-        "caption": "Final checks before the engine fires"
-      },
-      {
-        "type": "motion",
-        "src": "Sqr5Teyclf4_39P_.mp4",
-        "title": "Above the Blue",
-        "caption": "Cruising clean over the cloud line"
-      },
-      {
-        "type": "motion",
-        "src": "RKF23KJn_AUsh7GP.mp4",
-        "title": "Bunker Spark",
-        "caption": "Still lit down in the bunker"
-      },
-      {
-        "type": "motion",
-        "src": "wdWWB4oI1f2of2Vz.mp4",
-        "title": "Night Broadcast",
-        "caption": "Late signal pointed at the moon"
-      },
-      {
-        "type": "motion",
-        "src": "6kKUqlFyELN2V0OQ.mp4",
-        "title": "Shake Off the Noise",
-        "caption": "Brushing off the FUD and moving"
-      },
-      {
-        "type": "motion",
-        "src": "hhEi8rPZtGCh1K3m.mp4",
-        "title": "Moonkey Grand Prix",
-        "caption": "Flat out across the craters"
-      },
-      {
-        "type": "motion",
-        "src": "vKihhmsFgwR7A1PJ.mp4",
-        "title": "Lunar Outpost",
-        "caption": "Touchdown and setting up camp"
-      },
-      {
-        "type": "motion",
-        "src": "cKu0PZ-imQ9lpETz.mp4",
-        "title": "Ascent to Orbit",
-        "caption": "Easing into orbit with zero rush"
-      },
-      {
-        "type": "motion",
-        "src": "759jSXo96qsVqxp3.mp4",
-        "title": "Moonkey Outpost",
-        "caption": "City streets to lunar base"
-      },
-      {
-        "type": "motion",
-        "src": "DYY8Xyt7mgRkXOZt.mp4",
-        "title": "Chart & Throttle",
-        "caption": "Late nights, eyes on the chart"
-      },
-      {
-        "type": "motion",
-        "src": "fCF7MpsKbfq8FsU3.mp4",
-        "title": "Lunar Colony",
-        "caption": "Rovers, bananas, room to grow"
-      },
-      {
-        "type": "motion",
-        "src": "FMnFH5-fzxyXpI5_.mp4",
-        "title": "Night Checklist",
-        "caption": "Prepping for the full moon"
-      },
-      {
-        "type": "motion",
-        "src": "Ke88kUGx5y_t17sC.mp4",
-        "title": "Banana Club",
-        "caption": "Live band and lounge vibes"
-      },
-      {
-        "type": "motion",
-        "src": "P4DDg_1295cOPRRV.mp4",
-        "title": "The Moon Is Flat",
-        "caption": "Chalk, tea, handmade rocket"
-      },
-      {
-        "type": "motion",
-        "src": "PkPzTZlWGx0CAjOt.mp4",
-        "title": "The Rendez-Vous",
-        "caption": "Coastal cruise in MOONKEY19"
-      },
-      {
-        "type": "motion",
-        "src": "tVZ1tTFJ4FSL-J0O.mp4",
-        "title": "Campus Walk",
-        "caption": "Familiar faces, good energy"
-      },
-      {
-        "type": "motion",
-        "src": "F4EqY2wErT8iSTnM.mp4",
-        "title": "Sunset Launch",
-        "caption": "Rocket liftoff at dusk"
-      },
-      {
-        "type": "motion",
-        "src": "PElGFQFQg38x8-zo.mp4",
-        "title": "Trading Floor",
-        "caption": "Green candles and liftoff"
-      },
-      {
-        "type": "motion",
-        "src": "t_-yu8GgmxKAC4Ao.mp4",
-        "title": "Grand Hall Encore",
-        "caption": "Full orchestra for $moonkey"
-      },
-      {
-        "type": "motion",
-        "src": "yysll1zipouqrmdp.mp4",
-        "title": "Moon and Beyond",
-        "caption": "City lights and heavy liftoff"
-      },
-      {
-        "type": "art",
-        "src": "HWPYr5mbQAANO3G.jpg",
-        "title": "High Rollers",
-        "caption": "Rolling dice with conviction"
-      },
-      {
-        "type": "art",
-        "src": "HWxsBieWUAAU_YO.jpg",
-        "title": "The Verdict",
-        "caption": "Order in the lunar court"
-      },
-      {
-        "type": "art",
-        "src": "HX6D6kOasAAXr9h.jpg",
-        "title": "The Summit",
-        "caption": "Walking in like we own it"
-      },
-      {
-        "type": "art",
-        "src": "HXNGwyAaMAAlUq4.jpg",
-        "title": "Solana Cruiser",
-        "caption": "Rolling deep on Solana"
-      },
-      {
-        "type": "art",
-        "src": "HXRmIb-b0AAK0Yl.jpg",
-        "title": "1000X Ticket",
-        "caption": "Winning ticket at the counter"
-      },
-      {
-        "type": "art",
-        "src": "HXxNjheaUAAx4mk.jpg",
-        "title": "Origin Story",
-        "caption": "Launched in a capsule"
-      },
-      {
-        "type": "art",
-        "src": "HYGT0DNaAAAJxgk.jpg",
-        "title": "Only the Pill",
-        "caption": "Skip the noise, take the pill"
-      },
-      {
-        "type": "art",
-        "src": "HYOefToWAAEmHAB.jpg",
-        "title": "Unbothered",
-        "caption": "Sipping matcha as it burns"
-      },
-      {
-        "type": "art",
-        "src": "HYRO5a1bEAAne3c.jpg",
-        "title": "Eye on the Moon",
-        "caption": "Locked in, no backing down"
-      },
-      {
-        "type": "art",
-        "src": "moonkey_intern_office_clean.jpg",
-        "title": "Night Shift",
-        "caption": "On-chain metrics till dawn"
-      },
-      {
-        "type": "art",
-        "src": "HW3EmYgb0AAeqOC.jpg",
-        "title": "Zero Fucks Given",
-        "caption": "Loud orange, quiet conviction"
-      },
-      {
-        "type": "art",
-        "src": "HW-hnS7akAEeU8p.jpg",
-        "title": "Evening Trade",
-        "caption": "Sharing a banana at dusk"
-      },
-      {
-        "type": "art",
-        "src": "HWIdzKaaEAAlrOA.jpg",
-        "title": "Pulled Over",
-        "caption": "Just cruising with a banana"
-      },
-      {
-        "type": "art",
-        "src": "HWjUITiasAArzbt.jpg",
-        "title": "Shop Floor",
-        "caption": "Checking essentials in Sephora"
-      },
-      {
-        "type": "art",
-        "src": "HWTGRsraMAEt5YV.jpg",
-        "title": "Rocket Blueprints",
-        "caption": "Stocking up for the build"
-      },
-      {
-        "type": "art",
-        "src": "HX_qX0YaUAAGT6i.jpg",
-        "title": "Rain on the Rim",
-        "caption": "Red days pass. We stay."
-      },
-      {
-        "type": "art",
-        "src": "HXbpZW-boAAFP33.jpg",
-        "title": "Under the Sink",
-        "caption": "Fixing leaks hands-on"
-      },
-      {
-        "type": "art",
-        "src": "HXwpMDtbwAAJc2X.jpg",
-        "title": "Deep Vein",
-        "caption": "Mining diamonds in the dark"
-      },
-      {
-        "type": "art",
-        "src": "HXx2750WcAA-J0Y.jpg",
-        "title": "Heavyweight Stance",
-        "caption": "Holding ground in the ring"
-      },
-      {
-        "type": "art",
-        "src": "HYJdi3zasAAtSWE.jpg",
-        "title": "Street Tag",
-        "caption": "Leaving our mark on the wall"
-      },
-      {
-        "type": "art",
-        "src": "HWs-3zzbMAASthX.jpg",
-        "title": "Knocking on the Door",
-        "caption": "At the right doorstep"
-      },
-      {
-        "type": "art",
-        "src": "HXoO3TebQAAaOUY.jpg",
-        "title": "Time on Our Side",
-        "caption": "Built for the long haul."
-      },
-      {
-        "type": "art",
-        "src": "moonkey_night_horizon.jpg",
-        "title": "Night Horizon",
-        "caption": "Moonrise above the valley"
-      }
+      { "type": "motion", "src": "pavBIbFcGeed931A.mp4", "title": "Before Launch", "caption": "Final checks before the engine fires" },
+      { "type": "motion", "src": "Sqr5Teyclf4_39P_.mp4", "title": "Above the Blue", "caption": "Cruising clean over the cloud line" },
+      { "type": "motion", "src": "RKF23KJn_AUsh7GP.mp4", "title": "Bunker Spark", "caption": "Still lit down in the bunker" },
+      { "type": "motion", "src": "wdWWB4oI1f2of2Vz.mp4", "title": "Night Broadcast", "caption": "Late signal pointed at the moon" },
+      { "type": "motion", "src": "6kKUqlFyELN2V0OQ.mp4", "title": "Shake Off the Noise", "caption": "Brushing off the FUD and moving" },
+      { "type": "motion", "src": "hhEi8rPZtGCh1K3m.mp4", "title": "Moonkey Grand Prix", "caption": "Flat out across the craters" },
+      { "type": "motion", "src": "vKihhmsFgwR7A1PJ.mp4", "title": "Lunar Outpost", "caption": "Touchdown and setting up camp" },
+      { "type": "motion", "src": "cKu0PZ-imQ9lpETz.mp4", "title": "Ascent to Orbit", "caption": "Easing into orbit with zero rush" },
+      { "type": "motion", "src": "759jSXo96qsVqxp3.mp4", "title": "Moonkey Outpost", "caption": "City streets to lunar base" },
+      { "type": "motion", "src": "DYY8Xyt7mgRkXOZt.mp4", "title": "Chart & Throttle", "caption": "Late nights, eyes on the chart" },
+      { "type": "motion", "src": "fCF7MpsKbfq8FsU3.mp4", "title": "Lunar Colony", "caption": "Rovers, bananas, room to grow" },
+      { "type": "motion", "src": "FMnFH5-fzxyXpI5_.mp4", "title": "Night Checklist", "caption": "Prepping for the full moon" },
+      { "type": "motion", "src": "Ke88kUGx5y_t17sC.mp4", "title": "Banana Club", "caption": "Live band and lounge vibes" },
+      { "type": "motion", "src": "P4DDg_1295cOPRRV.mp4", "title": "The Moon Is Flat", "caption": "Chalk, tea, handmade rocket" },
+      { "type": "motion", "src": "PkPzTZlWGx0CAjOt.mp4", "title": "The Rendez-Vous", "caption": "Coastal cruise in MOONKEY19" },
+      { "type": "motion", "src": "tVZ1tTFJ4FSL-J0O.mp4", "title": "Campus Walk", "caption": "Familiar faces, good energy" },
+      { "type": "motion", "src": "F4EqY2wErT8iSTnM.mp4", "title": "Sunset Launch", "caption": "Rocket liftoff at dusk" },
+      { "type": "motion", "src": "PElGFQFQg38x8-zo.mp4", "title": "Trading Floor", "caption": "Green candles and liftoff" },
+      { "type": "motion", "src": "t_-yu8GgmxKAC4Ao.mp4", "title": "Grand Hall Encore", "caption": "Full orchestra for $moonkey" },
+      { "type": "motion", "src": "yysll1zipouqrmdp.mp4", "title": "Moon and Beyond", "caption": "City lights and heavy liftoff" },
+      { "type": "art", "src": "HWPYr5mbQAANO3G.jpg", "title": "High Rollers", "caption": "Rolling dice with conviction" },
+      { "type": "art", "src": "HWxsBieWUAAU_YO.jpg", "title": "The Verdict", "caption": "Order in the lunar court" },
+      { "type": "art", "src": "HX6D6kOasAAXr9h.jpg", "title": "The Summit", "caption": "Walking in like we own it" },
+      { "type": "art", "src": "HXNGwyAaMAAlUq4.jpg", "title": "Solana Cruiser", "caption": "Rolling deep on Solana" },
+      { "type": "art", "src": "HXRmIb-b0AAK0Yl.jpg", "title": "1000X Ticket", "caption": "Winning ticket at the counter" },
+      { "type": "art", "src": "HXxNjheaUAAx4mk.jpg", "title": "Origin Story", "caption": "Launched in a capsule" },
+      { "type": "art", "src": "HYGT0DNaAAAJxgk.jpg", "title": "Only the Pill", "caption": "Skip the noise, take the pill" },
+      { "type": "art", "src": "HYOefToWAAEmHAB.jpg", "title": "Unbothered", "caption": "Sipping matcha as it burns" },
+      { "type": "art", "src": "HYRO5a1bEAAne3c.jpg", "title": "Eye on the Moon", "caption": "Locked in, no backing down" },
+      { "type": "art", "src": "moonkey_intern_office_clean.jpg", "title": "Night Shift", "caption": "On-chain metrics till dawn" },
+      { "type": "art", "src": "HW3EmYgb0AAeqOC.jpg", "title": "Zero Fucks Given", "caption": "Loud orange, quiet conviction" },
+      { "type": "art", "src": "HW-hnS7akAEeU8p.jpg", "title": "Evening Trade", "caption": "Sharing a banana at dusk" },
+      { "type": "art", "src": "HWIdzKaaEAAlrOA.jpg", "title": "Pulled Over", "caption": "Just cruising with a banana" },
+      { "type": "art", "src": "HWjUITiasAArzbt.jpg", "title": "Shop Floor", "caption": "Checking essentials in Sephora" },
+      { "type": "art", "src": "HWTGRsraMAEt5YV.jpg", "title": "Rocket Blueprints", "caption": "Stocking up for the build" },
+      { "type": "art", "src": "HX_qX0YaUAAGT6i.jpg", "title": "Rain on the Rim", "caption": "Red days pass. We stay." },
+      { "type": "art", "src": "HXbpZW-boAAFP33.jpg", "title": "Under the Sink", "caption": "Fixing leaks hands-on" },
+      { "type": "art", "src": "HXwpMDtbwAAJc2X.jpg", "title": "Deep Vein", "caption": "Mining diamonds in the dark" },
+      { "type": "art", "src": "HXx2750WcAA-J0Y.jpg", "title": "Heavyweight Stance", "caption": "Holding ground in the ring" },
+      { "type": "art", "src": "HYJdi3zasAAtSWE.jpg", "title": "Street Tag", "caption": "Leaving our mark on the wall" },
+      { "type": "art", "src": "HWs-3zzbMAASthX.jpg", "title": "Knocking on the Door", "caption": "At the right doorstep" },
+      { "type": "art", "src": "HXoO3TebQAAaOUY.jpg", "title": "Time on Our Side", "caption": "Built for the long haul." },
+      { "type": "art", "src": "moonkey_night_horizon.jpg", "title": "Night Horizon", "caption": "Moonrise above the valley" }
     ];
 
     function copyCA(stepCard) {
@@ -953,11 +729,7 @@
       }
     }
 
-    function getOrCreateGalleryCard(item) {
-      if (galleryCardCache.has(item.src)) {
-        return galleryCardCache.get(item.src);
-      }
-
+    function createGalleryCard(item) {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'glass-card group overflow-hidden rounded-2xl p-1.5 sm:p-2 text-left';
@@ -982,7 +754,7 @@
 
         video.addEventListener('loadeddata', revealVideo, { once: true });
         video.addEventListener('error', revealVideo, { once: true });
-        setTimeout(revealVideo, 1500);
+        setTimeout(revealVideo, 1200);
 
         const badge = document.createElement('span');
         badge.className = 'absolute left-2 top-2 sm:left-2.5 sm:top-2.5 rounded-md bg-cosmos-950/80 px-1.5 py-0.5 sm:px-2 font-mono text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-sunset-400 ring-1 ring-sunset-400/30';
@@ -1004,9 +776,7 @@
 
         img.addEventListener('load', revealImg, { once: true });
         img.addEventListener('error', revealImg, { once: true });
-        if (img.complete) {
-          revealImg();
-        }
+        if (img.complete) revealImg();
         frame.appendChild(img);
       }
 
@@ -1019,7 +789,6 @@
 
       btn.appendChild(frame);
       btn.appendChild(meta);
-      galleryCardCache.set(item.src, btn);
       return btn;
     }
 
@@ -1036,7 +805,7 @@
             video.pause();
           }
         });
-      }, { threshold: 0.1 });
+      }, { threshold: 0.25 });
 
       document.querySelectorAll('#gallery-grid video').forEach((video) => {
         galleryVideoObserver.observe(video);
@@ -1054,8 +823,7 @@
       const visible = showAllGallery ? filtered : filtered.slice(0, INITIAL_GALLERY_LIMIT);
 
       grid.querySelectorAll('video').forEach((v) => v.pause());
-      grid.replaceChildren(...visible.map(getOrCreateGalleryCard));
-
+      grid.replaceChildren(...visible.map(createGalleryCard));
       initGalleryVideoObserver();
 
       if (moreBtn) {
@@ -1071,7 +839,6 @@
     function openGalleryByItem(item) {
       if (!item) return;
 
-      // Pause inline gallery videos so modal playback gets priority
       document.querySelectorAll('#gallery-grid video').forEach((v) => v.pause());
 
       const lightbox = document.getElementById('lightbox');
@@ -1092,60 +859,18 @@
       if (media) {
         media.innerHTML = '';
         if (item.type === 'motion') {
-          const loader = document.createElement('div');
-          loader.className = 'pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-cosmos-950/75 text-xs font-mono text-sunset-300';
-          loader.textContent = 'Loading video...';
-
           const video = document.createElement('video');
           video.src = item.src;
           video.className = 'max-h-[78vh] w-auto rounded-xl object-contain';
           video.controls = true;
-          video.autoplay = true;
           video.loop = true;
           video.muted = true;
           video.playsInline = true;
-          video.preload = 'auto';
+          video.preload = 'metadata';
 
-          const muteBtn = document.createElement('button');
-          muteBtn.type = 'button';
-          muteBtn.ariaLabel = 'Unmute video';
-          muteBtn.className = 'absolute right-3 top-3 z-20 inline-flex items-center gap-1.5 rounded-lg border border-sunset-400/50 bg-cosmos-950/85 px-2.5 py-1.5 font-mono text-[11px] font-semibold text-sunset-300 shadow-lg backdrop-blur-md transition hover:border-sunset-400 hover:bg-cosmos-900';
-          muteBtn.innerHTML = `
-            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M11 5L6 9H2v6h4l5 4V5z"/>
-              <line x1="23" y1="9" x2="17" y2="15"/>
-              <line x1="17" y1="9" x2="23" y2="15"/>
-            </svg>
-            <span>Unmute</span>
-          `;
-
-          muteBtn.onclick = (e) => {
-            e.stopPropagation();
-            video.muted = false;
-            video.volume = 1;
-            video.play().catch(() => {});
-            muteBtn.remove();
-          };
-
-          video.addEventListener('volumechange', () => {
-            if (!video.muted && muteBtn.isConnected) {
-              muteBtn.remove();
-            }
-          });
-
-          const hideLoader = () => loader.remove();
-          video.addEventListener('playing', hideLoader, { once: true });
-          video.addEventListener('canplay', hideLoader, { once: true });
-          setTimeout(hideLoader, 1500);
-
-          media.appendChild(loader);
           media.appendChild(video);
-          media.appendChild(muteBtn);
-
-          const playPromise = video.play();
-          if (playPromise && typeof playPromise.catch === 'function') {
-            playPromise.catch(() => {});
-          }
+          video.load();
+          video.play().catch(() => {});
         } else {
           const img = document.createElement('img');
           img.src = item.src;
