@@ -740,12 +740,12 @@
 
       if (item.type === 'motion') {
         const video = document.createElement('video');
-        video.src = item.src;
+        video.dataset.src = item.src;
         video.className = 'h-full w-full object-cover opacity-0 transition duration-500 group-hover:scale-105';
         video.loop = true;
         video.muted = true;
         video.playsInline = true;
-        video.preload = 'metadata';
+        video.preload = 'none';
 
         const revealVideo = () => {
           video.classList.remove('opacity-0');
@@ -754,7 +754,7 @@
 
         video.addEventListener('loadeddata', revealVideo, { once: true });
         video.addEventListener('error', revealVideo, { once: true });
-        setTimeout(revealVideo, 1200);
+        setTimeout(revealVideo, 1000);
 
         const badge = document.createElement('span');
         badge.className = 'absolute left-2 top-2 sm:left-2.5 sm:top-2.5 rounded-md bg-cosmos-950/80 px-1.5 py-0.5 sm:px-2 font-mono text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-sunset-400 ring-1 ring-sunset-400/30';
@@ -799,13 +799,18 @@
       galleryVideoObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           const video = entry.target;
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.35) {
+            if (!video.src && video.dataset.src) {
+              video.src = video.dataset.src;
+              video.preload = 'metadata';
+              video.load();
+            }
             video.play().catch(() => {});
           } else {
             video.pause();
           }
         });
-      }, { threshold: 0.25 });
+      }, { threshold: [0, 0.35] });
 
       document.querySelectorAll('#gallery-grid video').forEach((video) => {
         galleryVideoObserver.observe(video);
@@ -863,10 +868,11 @@
           video.src = item.src;
           video.className = 'max-h-[78vh] w-auto rounded-xl object-contain';
           video.controls = true;
+          video.autoplay = true;
           video.loop = true;
           video.muted = true;
           video.playsInline = true;
-          video.preload = 'metadata';
+          video.preload = 'auto';
 
           media.appendChild(video);
           video.load();
