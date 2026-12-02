@@ -876,9 +876,18 @@
       const moreBtn = document.getElementById('gallery-show-more');
       if (!grid) return;
 
-      const filtered = GALLERY_ITEMS.filter(item =>
+      let filtered = GALLERY_ITEMS.filter(item =>
         currentGalleryFilter === 'all' ? true : item.type === currentGalleryFilter
       );
+
+      if (currentGalleryFilter === 'all') {
+        const initialBatch = filtered.slice(0, INITIAL_GALLERY_LIMIT);
+        const restBatch = filtered.slice(INITIAL_GALLERY_LIMIT);
+        const restArt = restBatch.filter(item => item.type === 'art');
+        const restMotion = restBatch.filter(item => item.type === 'motion');
+        filtered = [...initialBatch, ...restArt, ...restMotion];
+      }
+
       const visible = showAllGallery ? filtered : filtered.slice(0, INITIAL_GALLERY_LIMIT);
 
       grid.querySelectorAll('video').forEach((v) => v.pause());
