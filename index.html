@@ -418,7 +418,7 @@
           <div class="font-mono text-xl font-bold tracking-tight text-sunset-400 sm:text-[26px]">Burned</div>
           <h3 class="mt-2.5 font-display text-base font-bold text-moon-100 sm:mt-3 sm:text-lg">Locked Liquidity</h3>
           <p class="mt-2.5 text-sm leading-relaxed text-moon-200/85">
-            Liquidity is burned forever. No one can pull it
+            Liquidity is burned forever.
           </p>
         </div>
 
@@ -973,16 +973,17 @@
         video.loop = true;
         video.muted = true;
         video.playsInline = true;
-        video.preload = 'none';
+        video.preload = 'metadata';
 
         const revealVideo = () => {
           video.classList.remove('opacity-0');
           frame.classList.remove('media-skeleton');
         };
 
+        video.addEventListener('loadedmetadata', revealVideo, { once: true });
         video.addEventListener('loadeddata', revealVideo, { once: true });
         video.addEventListener('error', revealVideo, { once: true });
-        setTimeout(revealVideo, 800);
+        setTimeout(revealVideo, 1200);
 
         const badge = document.createElement('span');
         badge.className = 'absolute left-2 top-2 sm:left-2.5 sm:top-2.5 rounded-md bg-cosmos-950/80 px-1.5 py-0.5 sm:px-2 font-mono text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-sunset-400 ring-1 ring-sunset-400/30';
@@ -1023,10 +1024,40 @@
       return btn;
     }
 
+    let galleryVideoObserver = null;
+    const visibleGalleryVideos = new Set();
+
+    function syncActiveGalleryVideos() {
+      const maxConcurrent = window.innerWidth < 768 ? 2 : 4;
+      const ordered = Array.from(visibleGalleryVideos);
+      ordered.forEach((video, idx) => {
+        if (idx < maxConcurrent) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      });
+    }
+
     function initGalleryVideoObserver() {
-      // Keep grid videos paused on mobile and desktop to avoid bandwidth/decoder contention
+      if (galleryVideoObserver) galleryVideoObserver.disconnect();
+      visibleGalleryVideos.clear();
+
+      galleryVideoObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target;
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.45) {
+            visibleGalleryVideos.add(video);
+          } else {
+            visibleGalleryVideos.delete(video);
+            video.pause();
+          }
+        });
+        syncActiveGalleryVideos();
+      }, { threshold: [0, 0.45] });
+
       document.querySelectorAll('#gallery-grid video').forEach((video) => {
-        video.pause();
+        galleryVideoObserver.observe(video);
       });
     }
 
