@@ -149,7 +149,6 @@
       -webkit-text-fill-color: transparent;
     }
 
-    /* Smooth shimmer while media loads for the first time */
     .media-skeleton {
       background: linear-gradient(110deg, #091126 30%, #132248 50%, #091126 70%);
       background-size: 200% 100%;
@@ -643,7 +642,6 @@
     const INITIAL_GALLERY_LIMIT = 8;
     let currentGalleryFilter = 'all';
     let showAllGallery = false;
-    const galleryCardCache = new Map();
 
     const GALLERY_ITEMS = [
       {
@@ -953,11 +951,7 @@
       }
     }
 
-    function getOrCreateGalleryCard(item) {
-      if (galleryCardCache.has(item.src)) {
-        return galleryCardCache.get(item.src);
-      }
-
+    function createGalleryCard(item) {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'glass-card group overflow-hidden rounded-2xl p-1.5 sm:p-2 text-left';
@@ -983,7 +977,7 @@
         video.addEventListener('loadedmetadata', revealVideo, { once: true });
         video.addEventListener('loadeddata', revealVideo, { once: true });
         video.addEventListener('error', revealVideo, { once: true });
-        setTimeout(revealVideo, 1200);
+        setTimeout(revealVideo, 1000);
 
         const badge = document.createElement('span');
         badge.className = 'absolute left-2 top-2 sm:left-2.5 sm:top-2.5 rounded-md bg-cosmos-950/80 px-1.5 py-0.5 sm:px-2 font-mono text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-sunset-400 ring-1 ring-sunset-400/30';
@@ -1020,18 +1014,29 @@
 
       btn.appendChild(frame);
       btn.appendChild(meta);
-      galleryCardCache.set(item.src, btn);
       return btn;
     }
 
     let galleryVideoObserver = null;
-    const visibleGalleryVideos = new Set();
+    const activeGalleryVideos = new Map();
 
     function syncActiveGalleryVideos() {
       const maxConcurrent = window.innerWidth < 768 ? 2 : 4;
-      const ordered = Array.from(visibleGalleryVideos);
-      ordered.forEach((video, idx) => {
-        if (idx < maxConcurrent) {
+      const centerY = window.innerHeight / 2;
+
+      const sorted = Array.from(activeGalleryVideos.entries())
+        .map(([video, ratio]) => {
+          const rect = video.getBoundingClientRect();
+          const videoCenter = rect.top + rect.height / 2;
+          const dist = Math.abs(videoCenter - centerY);
+          return { video, ratio, dist };
+        })
+        .sort((a, b) => (b.ratio - a.ratio) || (a.dist - b.dist));
+
+      const allowed = new Set(sorted.slice(0, maxConcurrent).map(entry => entry.video));
+
+      activeGalleryVideos.forEach((_, video) => {
+        if (allowed.has(video)) {
           video.play().catch(() => {});
         } else {
           video.pause();
@@ -1041,20 +1046,20 @@
 
     function initGalleryVideoObserver() {
       if (galleryVideoObserver) galleryVideoObserver.disconnect();
-      visibleGalleryVideos.clear();
+      activeGalleryVideos.clear();
 
       galleryVideoObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           const video = entry.target;
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.45) {
-            visibleGalleryVideos.add(video);
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+            activeGalleryVideos.set(video, entry.intersectionRatio);
           } else {
-            visibleGalleryVideos.delete(video);
+            activeGalleryVideos.delete(video);
             video.pause();
           }
         });
         syncActiveGalleryVideos();
-      }, { threshold: [0, 0.45] });
+      }, { threshold: [0, 0.5, 0.75] });
 
       document.querySelectorAll('#gallery-grid video').forEach((video) => {
         galleryVideoObserver.observe(video);
@@ -1072,7 +1077,7 @@
       const visible = showAllGallery ? filtered : filtered.slice(0, INITIAL_GALLERY_LIMIT);
 
       grid.querySelectorAll('video').forEach((v) => v.pause());
-      grid.replaceChildren(...visible.map(getOrCreateGalleryCard));
+      grid.replaceChildren(...visible.map(createGalleryCard));
 
       initGalleryVideoObserver();
 
