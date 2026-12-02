@@ -972,11 +972,16 @@
         video.loop = true;
         video.muted = true;
         video.playsInline = true;
-        video.preload = 'none';
-        video.addEventListener('loadeddata', () => {
+        video.preload = 'metadata';
+
+        const revealVideo = () => {
           video.classList.remove('opacity-0');
           frame.classList.remove('media-skeleton');
-        }, { once: true });
+        };
+
+        video.addEventListener('loadeddata', revealVideo, { once: true });
+        video.addEventListener('error', revealVideo, { once: true });
+        setTimeout(revealVideo, 2500);
 
         const badge = document.createElement('span');
         badge.className = 'absolute left-2 top-2 sm:left-2.5 sm:top-2.5 rounded-md bg-cosmos-950/80 px-1.5 py-0.5 sm:px-2 font-mono text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-sunset-400 ring-1 ring-sunset-400/30';
@@ -990,13 +995,16 @@
         img.alt = item.title;
         img.decoding = 'async';
         img.className = 'h-full w-full object-cover opacity-0 transition duration-500 group-hover:scale-105';
-        img.addEventListener('load', () => {
+
+        const revealImg = () => {
           img.classList.remove('opacity-0');
           frame.classList.remove('media-skeleton');
-        }, { once: true });
+        };
+
+        img.addEventListener('load', revealImg, { once: true });
+        img.addEventListener('error', revealImg, { once: true });
         if (img.complete) {
-          img.classList.remove('opacity-0');
-          frame.classList.remove('media-skeleton');
+          revealImg();
         }
         frame.appendChild(img);
       }
@@ -1021,17 +1029,13 @@
       galleryVideoObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           const video = entry.target;
-          if (entry.isIntersecting) {
-            if (video.preload === 'none') {
-              video.preload = 'metadata';
-              video.load();
-            }
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
             video.play().catch(() => {});
           } else {
             video.pause();
           }
         });
-      }, { threshold: 0.25 });
+      }, { threshold: [0, 0.5] });
 
       document.querySelectorAll('#gallery-grid video').forEach((video) => {
         galleryVideoObserver.observe(video);
@@ -1089,7 +1093,7 @@
           video.loop = true;
           video.muted = true;
           video.playsInline = true;
-          video.preload = 'auto';
+          video.preload = 'metadata';
 
           const muteBtn = document.createElement('button');
           muteBtn.type = 'button';
@@ -1119,8 +1123,11 @@
           });
 
           const hideLoader = () => loader.remove();
+          video.addEventListener('loadedmetadata', hideLoader, { once: true });
+          video.addEventListener('loadeddata', hideLoader, { once: true });
           video.addEventListener('playing', hideLoader, { once: true });
           video.addEventListener('canplay', hideLoader, { once: true });
+          setTimeout(hideLoader, 1800);
 
           media.appendChild(loader);
           media.appendChild(video);
