@@ -750,7 +750,7 @@
         video.loop = true;
         video.muted = true;
         video.playsInline = true;
-        video.preload = 'metadata';
+        video.preload = 'none';
 
         const revealVideo = () => {
           video.classList.remove('opacity-0');
@@ -805,13 +805,18 @@
       galleryVideoObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           const video = entry.target;
-          if (entry.isIntersecting && video.src) {
+          if (!video.src) return;
+          if (entry.isIntersecting) {
+            if (video.preload === 'none') {
+              video.preload = 'metadata';
+              video.load();
+            }
             video.play().catch(() => {});
           } else {
             video.pause();
           }
         });
-      }, { threshold: 0.1 });
+      }, { threshold: 0.1, rootMargin: '250px 0px' });
 
       document.querySelectorAll('#gallery-grid video').forEach((video) => {
         galleryVideoObserver.observe(video);
