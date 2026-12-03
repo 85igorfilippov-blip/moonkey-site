@@ -607,9 +607,11 @@
   </div>
 
   <script>
+    // Order rule: always place the newest post (by date & time) first so it appears
+    // on the left on desktop and first (top) in the vertical scroll stack on mobile.
     const X_POSTS = [
-      { url: "https://x.com/OGMoonkey/status/2127093097641521561" },
-      { url: "https://x.com/OGMoonkey/status/2128357614992199705" }
+      { url: "https://x.com/OGMoonkey/status/2128357614992199705" },
+      { url: "https://x.com/OGMoonkey/status/2127093097641521561" }
     ];
 
     function renderXPosts() {
