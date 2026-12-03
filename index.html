@@ -801,7 +801,7 @@
         img.src = item.src;
         img.alt = item.title;
         img.decoding = 'async';
-        img.className = 'h-full w-full object-cover opacity-0 transition duration-500 group-hover:scale-105';
+        img.className = 'h-full w-full object-cover transition duration-500 group-hover:scale-105';
 
         const revealImg = () => {
           img.classList.remove('opacity-0');
@@ -809,7 +809,19 @@
         };
 
         img.addEventListener('load', revealImg, { once: true });
-        img.addEventListener('error', revealImg, { once: true });
+        img.addEventListener('error', () => {
+          revealImg();
+          if (!frame.querySelector('[data-img-fallback]')) {
+            const fallback = document.createElement('div');
+            fallback.dataset.imgFallback = '1';
+            fallback.className = 'flex h-full w-full flex-col items-center justify-center gap-1 bg-cosmos-950/90 p-3 text-center';
+            fallback.innerHTML = `
+              <span class="font-mono text-[10px] uppercase tracking-wider text-sunset-400">File not found</span>
+              <span class="break-all font-mono text-[10px] text-moon-400">${item.src}</span>
+            `;
+            frame.appendChild(fallback);
+          }
+        }, { once: true });
         if (img.complete) revealImg();
         frame.appendChild(img);
       }
