@@ -687,6 +687,11 @@
       { "type": "art", "src": "moonkey_thousand_yard.jpg", "title": "Thousand-Yard Stare", "caption": "Survived the trenches" }
     ];
 
+    function getPosterForVideo(videoSrc) {
+      if (!videoSrc) return '';
+      return videoSrc.replace(/\.mp4$/i, '.jpg');
+    }
+
     function copyCA(stepCard) {
       const caText = document.getElementById('ca-text').innerText.trim();
       navigator.clipboard.writeText(caText).then(() => {
@@ -751,26 +756,35 @@
 
       if (item.type === 'motion' && useLiteVideoCard) {
         frame.classList.remove('media-skeleton');
-        frame.className = 'relative flex aspect-square flex-col items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-cosmos-900 via-cosmos-950 to-cosmos-800 p-4 text-center';
+        frame.className = 'relative flex aspect-square flex-col items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-cosmos-900 via-cosmos-950 to-cosmos-800 text-center';
+
+        const posterImg = document.createElement('img');
+        posterImg.src = getPosterForVideo(item.src);
+        posterImg.alt = item.title;
+        posterImg.decoding = 'async';
+        posterImg.className = 'absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105';
+        posterImg.addEventListener('error', () => {
+          posterImg.remove();
+        }, { once: true });
+
+        const overlay = document.createElement('div');
+        overlay.className = 'absolute inset-0 bg-cosmos-950/30 transition duration-300 group-hover:bg-cosmos-950/20';
 
         const playCircle = document.createElement('div');
-        playCircle.className = 'flex h-11 w-11 items-center justify-center rounded-full border border-sunset-400/45 bg-cosmos-950/85 text-sunset-300 shadow-gold-soft transition duration-300 group-hover:scale-105 group-hover:border-sunset-400';
+        playCircle.className = 'relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-sunset-400/55 bg-cosmos-950/85 text-sunset-300 shadow-gold-soft backdrop-blur-sm transition duration-300 group-hover:scale-105 group-hover:border-sunset-400';
         playCircle.innerHTML = `
           <svg class="ml-0.5 h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M8 5v14l11-7z"/>
           </svg>
         `;
 
-        const hint = document.createElement('span');
-        hint.className = 'mt-2.5 font-mono text-[10px] uppercase tracking-wider text-moon-400 group-hover:text-sunset-300';
-        hint.textContent = 'Tap to play';
-
         const badge = document.createElement('span');
-        badge.className = 'absolute left-2 top-2 sm:left-2.5 sm:top-2.5 rounded-md bg-cosmos-950/80 px-1.5 py-0.5 sm:px-2 font-mono text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-sunset-400 ring-1 ring-sunset-400/30';
+        badge.className = 'absolute left-2 top-2 z-10 sm:left-2.5 sm:top-2.5 rounded-md bg-cosmos-950/80 px-1.5 py-0.5 sm:px-2 font-mono text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-sunset-400 ring-1 ring-sunset-400/30';
         badge.textContent = 'Video';
 
+        frame.appendChild(posterImg);
+        frame.appendChild(overlay);
         frame.appendChild(playCircle);
-        frame.appendChild(hint);
         frame.appendChild(badge);
       } else if (item.type === 'motion') {
         const video = document.createElement('video');
@@ -952,6 +966,7 @@
           video.muted = true;
           video.playsInline = true;
           video.preload = 'metadata';
+          video.poster = getPosterForVideo(item.src);
           video.src = item.src;
 
           const muteBtn = document.createElement('button');
