@@ -787,8 +787,24 @@
         frame.appendChild(playCircle);
         frame.appendChild(badge);
       } else if (item.type === 'motion') {
+        const posterSrc = getPosterForVideo(item.src);
+
+        const posterCover = document.createElement('img');
+        posterCover.dataset.videoPosterCover = '1';
+        posterCover.src = posterSrc;
+        posterCover.alt = item.title;
+        posterCover.decoding = 'async';
+        posterCover.className = 'pointer-events-none absolute inset-0 z-[1] h-full w-full object-cover transition-opacity duration-300 group-hover:scale-105';
+        posterCover.addEventListener('load', () => {
+          frame.classList.remove('media-skeleton');
+        }, { once: true });
+        posterCover.addEventListener('error', () => {
+          posterCover.remove();
+        }, { once: true });
+
         const video = document.createElement('video');
         video.src = item.src;
+        video.poster = posterSrc;
         video.className = 'h-full w-full object-cover transition duration-500 group-hover:scale-105';
         video.loop = true;
         video.muted = true;
@@ -796,19 +812,24 @@
         video.preload = 'metadata';
 
         const revealVideo = () => {
-          video.classList.remove('opacity-0');
           frame.classList.remove('media-skeleton');
+          if (posterCover.isConnected) {
+            posterCover.classList.add('opacity-0');
+          }
         };
 
-        video.addEventListener('loadeddata', revealVideo, { once: true });
+        video.addEventListener('playing', revealVideo);
+        video.addEventListener('loadeddata', () => {
+          frame.classList.remove('media-skeleton');
+        }, { once: true });
         video.addEventListener('error', revealVideo, { once: true });
-        setTimeout(revealVideo, 1500);
 
         const badge = document.createElement('span');
-        badge.className = 'absolute left-2 top-2 sm:left-2.5 sm:top-2.5 rounded-md bg-cosmos-950/80 px-1.5 py-0.5 sm:px-2 font-mono text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-sunset-400 ring-1 ring-sunset-400/30';
+        badge.className = 'absolute left-2 top-2 z-10 sm:left-2.5 sm:top-2.5 rounded-md bg-cosmos-950/80 px-1.5 py-0.5 sm:px-2 font-mono text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-sunset-400 ring-1 ring-sunset-400/30';
         badge.textContent = 'Video';
 
         frame.appendChild(video);
+        frame.appendChild(posterCover);
         frame.appendChild(badge);
       } else {
         const img = document.createElement('img');
@@ -877,6 +898,10 @@
       if (galleryVideoObserver) galleryVideoObserver.disconnect();
       document.querySelectorAll('video').forEach((v) => {
         if (v.closest('#lightbox')) return;
+        const posterCover = v.parentElement ? v.parentElement.querySelector('[data-video-poster-cover]') : null;
+        if (posterCover) {
+          posterCover.classList.remove('opacity-0');
+        }
         const currentSrc = v.getAttribute('src');
         if (currentSrc) {
           v.dataset.savedSrc = currentSrc;
