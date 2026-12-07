@@ -500,25 +500,13 @@
   <!-- Moonkey Soundtracks Section -->
   <section id="soundtracks" class="relative scroll-mt-20 border-t border-white/10 py-14 sm:py-24">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div>
-          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-sunset-400">Original Audio</span>
-          <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-moon-100 sm:text-4xl">
-            Moonkey Soundtracks
-          </h2>
-          <p class="mt-1.5 text-sm text-moon-200/75">
-            Original tracks by <span class="font-medium text-moon-100">Roger Grobert</span> (<a href="https://x.com/IamMisterskay" target="_blank" rel="noopener noreferrer" class="text-sunset-300 underline decoration-sunset-400/40 underline-offset-4 transition hover:text-sunset-400">@IamMisterskay</a>).
-          </p>
-        </div>
-
-        <button
-          id="soundtracks-toggle-btn"
-          type="button"
-          onclick="toggleSoundtracksList()"
-          class="inline-flex items-center justify-center gap-2 self-start rounded-xl border border-sunset-400/40 bg-sunset-500/12 px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-sunset-300 backdrop-blur-md transition hover:border-sunset-400 hover:bg-sunset-500/20 sm:self-auto"
-        >
-          <span id="soundtracks-toggle-label">Open Soundtracks (6)</span>
-        </button>
+      <div>
+        <h2 class="font-display text-3xl font-bold tracking-tight text-moon-100 sm:text-4xl">
+          Moonkey Soundtracks
+        </h2>
+        <p class="mt-1.5 text-sm text-moon-200/75">
+          Original tracks by Roger Grobert.
+        </p>
       </div>
 
       <!-- Compact Player Card + Preview / Expandable Tracklist -->
@@ -533,7 +521,7 @@
               <div class="flex items-center gap-2">
                 <span id="audio-track-badge" class="rounded bg-sunset-500/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-sunset-300">Track 01 / 06</span>
               </div>
-              <div id="audio-current-title" class="mt-1 truncate font-display text-base font-bold text-moon-100 sm:text-lg">Before The Moon</div>
+              <div id="audio-current-title" class="mt-1 truncate font-display text-base font-bold text-moon-100 sm:text-lg">Far Out, Slow Down</div>
               <div id="audio-current-artist" class="truncate text-xs text-moon-400">Roger Grobert · MOONKEY</div>
             </div>
           </div>
@@ -609,7 +597,7 @@
             onclick="toggleSoundtracksList()"
             class="rounded-xl border border-sunset-400/35 bg-cosmos-900/85 px-5 py-2 font-display text-xs font-bold uppercase tracking-wider text-sunset-300 transition hover:border-sunset-400 hover:bg-cosmos-800"
           >
-            Open Soundtracks (4 more)
+            Show 4 more
           </button>
         </div>
 
@@ -1097,9 +1085,9 @@
     let currentTrackIndex = 0;
 
     const SOUNDTRACKS = [
-      { title: "Before The Moon", artist: "Roger Grobert", album: "MOONKEY", src: "before-the-moon.mp3", cover: "pavBIbFcGeed931A.jpg" },
-      { title: "Buy Hold Rot", artist: "Roger Grobert", album: "MOONKEY", src: "buy-hold-rot.mp3", cover: "moonkey_thousand_yard.jpg" },
       { title: "Far Out, Slow Down", artist: "Roger Grobert", album: "MOONKEY", src: "far-out-slow-down.mp3", cover: "cKu0PZ-imQ9lpETz.jpg" },
+      { title: "Buy Hold Rot", artist: "Roger Grobert", album: "MOONKEY", src: "buy-hold-rot.mp3", cover: "moonkey_thousand_yard.jpg" },
+      { title: "Before The Moon", artist: "Roger Grobert", album: "MOONKEY", src: "before-the-moon.mp3", cover: "pavBIbFcGeed931A.jpg" },
       { title: "The Moon & Beyond", artist: "Roger Grobert", album: "MOONKEY", src: "the-moon-and-beyond.mp3", cover: "yysll1zipouqrmdp.jpg" },
       { title: "The Rendez-Vous", artist: "Roger Grobert", album: "MOONKEY", src: "the-rendez-vous.mp3", cover: "PkPzTZlWGx0CAjOt.jpg" },
       { title: "We Hold", artist: "Roger Grobert", album: "MOONKEY", src: "we-hold.mp3", cover: "HYRO5a1bEAAne3c.jpg" }
@@ -1203,7 +1191,6 @@
 
     function renderSoundtracksList() {
       const listEl = document.getElementById('soundtracks-list');
-      const topBtnLabel = document.getElementById('soundtracks-toggle-label');
       const bottomBtn = document.getElementById('soundtracks-bottom-btn');
       const audio = document.getElementById('moonkey-audio');
       if (!listEl) return;
@@ -1235,11 +1222,8 @@
         `;
       }).join('');
 
-      if (topBtnLabel) {
-        topBtnLabel.textContent = showAllSoundtracks ? 'Hide Soundtracks' : `Open Soundtracks (${SOUNDTRACKS.length})`;
-      }
       if (bottomBtn) {
-        bottomBtn.textContent = showAllSoundtracks ? 'Show less' : `Open Soundtracks (${hiddenCount} more)`;
+        bottomBtn.textContent = showAllSoundtracks ? 'Show less' : `Show ${hiddenCount} more`;
       }
     }
 
