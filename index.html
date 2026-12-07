@@ -189,6 +189,7 @@
         <a href="#origin" class="transition hover:text-sunset-400">Origin</a>
         <a href="#facts" class="transition hover:text-sunset-400">On-Chain Facts</a>
         <a href="#gallery" class="transition hover:text-sunset-400">Community Art</a>
+        <a href="#soundtracks" class="transition hover:text-sunset-400">Soundtracks</a>
       </nav>
 
       <div class="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
@@ -492,6 +493,127 @@
         <button id="gallery-show-more" type="button" onclick="toggleShowMoreGallery()" class="hidden rounded-xl border border-sunset-400/35 bg-cosmos-900/85 px-6 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-sunset-300 backdrop-blur-md transition hover:border-sunset-400 hover:bg-cosmos-800">
           Show more
         </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Moonkey Soundtracks Section -->
+  <section id="soundtracks" class="relative scroll-mt-20 border-t border-white/10 py-14 sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-sunset-400">Original Audio</span>
+          <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-moon-100 sm:text-4xl">
+            Moonkey Soundtracks
+          </h2>
+          <p class="mt-1.5 text-sm text-moon-200/75">
+            Original tracks by <span class="font-medium text-moon-100">Roger Grobert</span> (<a href="https://x.com/IamMisterskay" target="_blank" rel="noopener noreferrer" class="text-sunset-300 underline decoration-sunset-400/40 underline-offset-4 transition hover:text-sunset-400">@IamMisterskay</a>).
+          </p>
+        </div>
+
+        <button
+          id="soundtracks-toggle-btn"
+          type="button"
+          onclick="toggleSoundtracksList()"
+          class="inline-flex items-center justify-center gap-2 self-start rounded-xl border border-sunset-400/40 bg-sunset-500/12 px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-sunset-300 backdrop-blur-md transition hover:border-sunset-400 hover:bg-sunset-500/20 sm:self-auto"
+        >
+          <span id="soundtracks-toggle-label">Open Soundtracks (6)</span>
+        </button>
+      </div>
+
+      <!-- Compact Player Card + Preview / Expandable Tracklist -->
+      <div class="glass-card mt-8 overflow-hidden rounded-2xl p-4 sm:p-6">
+        <!-- Active Track Controls -->
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div class="flex min-w-0 items-center gap-3.5">
+            <div class="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl ring-1 ring-sunset-400/40">
+              <img id="audio-cover" src="4RooD6-l_400x400.jpg" alt="Moonkey Soundtrack Cover" class="h-full w-full object-cover" />
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2">
+                <span id="audio-track-badge" class="rounded bg-sunset-500/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-sunset-300">Track 01 / 06</span>
+              </div>
+              <div id="audio-current-title" class="mt-1 truncate font-display text-base font-bold text-moon-100 sm:text-lg">Before The Moon</div>
+              <div id="audio-current-artist" class="truncate text-xs text-moon-400">Roger Grobert · MOONKEY</div>
+            </div>
+          </div>
+
+          <!-- Transport Controls -->
+          <div class="flex items-center gap-2.5 self-start sm:self-auto">
+            <button
+              type="button"
+              onclick="prevTrack()"
+              aria-label="Previous track"
+              class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-moon-200 transition hover:border-sunset-400/50 hover:text-sunset-300"
+            >
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+              </svg>
+            </button>
+
+            <button
+              id="audio-play-btn"
+              type="button"
+              onclick="togglePlayPause()"
+              aria-label="Play or pause"
+              class="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-r from-sunset-500 to-sunset-400 text-cosmos-950 shadow-gold-soft transition hover:brightness-110"
+            >
+              <svg id="audio-icon-play" class="ml-0.5 h-5 w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+              <svg id="audio-icon-pause" class="hidden h-5 w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              onclick="nextTrack()"
+              aria-label="Next track"
+              class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-moon-200 transition hover:border-sunset-400/50 hover:text-sunset-300"
+            >
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Seek / Progress Bar -->
+        <div class="mt-4 flex items-center gap-3">
+          <span id="audio-time-current" class="w-10 shrink-0 font-mono text-[11px] text-moon-400">0:00</span>
+          <div
+            id="audio-progress-bar"
+            role="slider"
+            tabindex="0"
+            aria-label="Seek audio position"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            onclick="seekAudio(event)"
+            class="group relative h-2 flex-1 cursor-pointer overflow-hidden rounded-full bg-cosmos-950/90 ring-1 ring-white/10"
+          >
+            <div id="audio-progress-fill" class="h-full w-0 rounded-full bg-gradient-to-r from-sunset-500 to-sunset-300 transition-[width] duration-100"></div>
+          </div>
+          <span id="audio-time-duration" class="w-10 shrink-0 text-right font-mono text-[11px] text-moon-400">0:00</span>
+        </div>
+
+        <!-- Tracklist (Shows 2 preview tracks initially, expands to all 6) -->
+        <div id="soundtracks-list" class="mt-5 divide-y divide-white/10 border-t border-white/10 pt-2"></div>
+
+        <!-- Bottom Expand/Collapse Trigger -->
+        <div class="mt-4 flex justify-center">
+          <button
+            id="soundtracks-bottom-btn"
+            type="button"
+            onclick="toggleSoundtracksList()"
+            class="rounded-xl border border-sunset-400/35 bg-cosmos-900/85 px-5 py-2 font-display text-xs font-bold uppercase tracking-wider text-sunset-300 transition hover:border-sunset-400 hover:bg-cosmos-800"
+          >
+            Open Soundtracks (4 more)
+          </button>
+        </div>
+
+        <audio id="moonkey-audio" preload="none"></audio>
       </div>
     </div>
   </section>
@@ -969,8 +1091,203 @@
       }
     }
 
+    // Moonkey Soundtracks Player
+    const SOUNDTRACK_PREVIEW_LIMIT = 2;
+    let showAllSoundtracks = false;
+    let currentTrackIndex = 0;
+
+    const SOUNDTRACKS = [
+      { title: "Before The Moon", artist: "Roger Grobert", album: "MOONKEY", src: "before-the-moon.mp3", cover: "pavBIbFcGeed931A.jpg" },
+      { title: "Buy Hold Rot", artist: "Roger Grobert", album: "MOONKEY", src: "buy-hold-rot.mp3", cover: "moonkey_thousand_yard.jpg" },
+      { title: "Far Out, Slow Down", artist: "Roger Grobert", album: "MOONKEY", src: "far-out-slow-down.mp3", cover: "cKu0PZ-imQ9lpETz.jpg" },
+      { title: "The Moon & Beyond", artist: "Roger Grobert", album: "MOONKEY", src: "the-moon-and-beyond.mp3", cover: "yysll1zipouqrmdp.jpg" },
+      { title: "The Rendez-Vous", artist: "Roger Grobert", album: "MOONKEY", src: "the-rendez-vous.mp3", cover: "PkPzTZlWGx0CAjOt.jpg" },
+      { title: "We Hold", artist: "Roger Grobert", album: "MOONKEY", src: "we-hold.mp3", cover: "HYRO5a1bEAAne3c.jpg" }
+    ];
+
+    function formatAudioTime(seconds) {
+      if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
+      const mins = Math.floor(seconds / 60);
+      const secs = Math.floor(seconds % 60);
+      return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    }
+
+    function updateAudioPlayButton(isPlaying) {
+      const playIcon = document.getElementById('audio-icon-play');
+      const pauseIcon = document.getElementById('audio-icon-pause');
+      if (!playIcon || !pauseIcon) return;
+      if (isPlaying) {
+        playIcon.classList.add('hidden');
+        pauseIcon.classList.remove('hidden');
+      } else {
+        playIcon.classList.remove('hidden');
+        pauseIcon.classList.add('hidden');
+      }
+    }
+
+    function loadTrack(index, autoplay = false) {
+      const audio = document.getElementById('moonkey-audio');
+      if (!audio || !SOUNDTRACKS.length) return;
+
+      currentTrackIndex = (index + SOUNDTRACKS.length) % SOUNDTRACKS.length;
+      const track = SOUNDTRACKS[currentTrackIndex];
+
+      const titleEl = document.getElementById('audio-current-title');
+      const artistEl = document.getElementById('audio-current-artist');
+      const badgeEl = document.getElementById('audio-track-badge');
+      const coverEl = document.getElementById('audio-cover');
+      const fillEl = document.getElementById('audio-progress-fill');
+      const curTimeEl = document.getElementById('audio-time-current');
+      const durTimeEl = document.getElementById('audio-time-duration');
+
+      if (titleEl) titleEl.textContent = track.title;
+      if (artistEl) artistEl.textContent = `${track.artist} · ${track.album}`;
+      if (badgeEl) badgeEl.textContent = `Track ${String(currentTrackIndex + 1).padStart(2, '0')} / ${String(SOUNDTRACKS.length).padStart(2, '0')}`;
+      if (coverEl) {
+        coverEl.onerror = () => { coverEl.src = '4RooD6-l_400x400.jpg'; };
+        coverEl.src = track.cover || '4RooD6-l_400x400.jpg';
+      }
+      if (fillEl) fillEl.style.width = '0%';
+      if (curTimeEl) curTimeEl.textContent = '0:00';
+      if (durTimeEl) durTimeEl.textContent = '0:00';
+
+      if (audio.getAttribute('src') !== track.src) {
+        audio.src = track.src;
+      }
+
+      renderSoundtracksList();
+
+      if (autoplay) {
+        audio.play().catch(() => {});
+      }
+    }
+
+    function togglePlayPause() {
+      const audio = document.getElementById('moonkey-audio');
+      if (!audio) return;
+
+      if (!audio.getAttribute('src')) {
+        loadTrack(currentTrackIndex, true);
+        return;
+      }
+
+      if (audio.paused) {
+        audio.play().catch(() => {});
+      } else {
+        audio.pause();
+      }
+    }
+
+    function prevTrack() {
+      loadTrack(currentTrackIndex - 1, true);
+    }
+
+    function nextTrack() {
+      loadTrack(currentTrackIndex + 1, true);
+    }
+
+    function seekAudio(event) {
+      const audio = document.getElementById('moonkey-audio');
+      const bar = document.getElementById('audio-progress-bar');
+      if (!audio || !bar || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
+
+      const rect = bar.getBoundingClientRect();
+      const ratio = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+      audio.currentTime = ratio * audio.duration;
+    }
+
+    function toggleSoundtracksList() {
+      showAllSoundtracks = !showAllSoundtracks;
+      renderSoundtracksList();
+    }
+
+    function renderSoundtracksList() {
+      const listEl = document.getElementById('soundtracks-list');
+      const topBtnLabel = document.getElementById('soundtracks-toggle-label');
+      const bottomBtn = document.getElementById('soundtracks-bottom-btn');
+      const audio = document.getElementById('moonkey-audio');
+      if (!listEl) return;
+
+      const isPlaying = audio && !audio.paused;
+      const visibleTracks = showAllSoundtracks ? SOUNDTRACKS : SOUNDTRACKS.slice(0, SOUNDTRACK_PREVIEW_LIMIT);
+      const hiddenCount = Math.max(0, SOUNDTRACKS.length - SOUNDTRACK_PREVIEW_LIMIT);
+
+      listEl.innerHTML = visibleTracks.map((track, idx) => {
+        const isActive = idx === currentTrackIndex;
+        const numLabel = String(idx + 1).padStart(2, '0');
+        return `
+          <button
+            type="button"
+            onclick="loadTrack(${idx}, true)"
+            class="group flex w-full items-center justify-between gap-3 rounded-xl px-2.5 py-2.5 text-left transition ${isActive ? 'bg-sunset-500/12' : 'hover:bg-white/5'}"
+          >
+            <div class="flex min-w-0 items-center gap-3">
+              <span class="w-6 shrink-0 font-mono text-xs font-semibold ${isActive ? 'text-sunset-400' : 'text-moon-400 group-hover:text-sunset-300'}">${numLabel}</span>
+              <div class="min-w-0">
+                <div class="truncate font-display text-sm font-bold ${isActive ? 'text-sunset-300' : 'text-moon-100 group-hover:text-sunset-300'}">${track.title}</div>
+                <div class="truncate text-xs text-moon-400">${track.artist} · ${track.album}</div>
+              </div>
+            </div>
+            <span class="shrink-0 rounded-lg border px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider ${isActive ? 'border-sunset-400/50 bg-sunset-500/20 text-sunset-300' : 'border-white/10 bg-white/5 text-moon-200/80 group-hover:border-sunset-400/40 group-hover:text-sunset-300'}">
+              ${isActive && isPlaying ? 'Playing' : 'Play'}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      if (topBtnLabel) {
+        topBtnLabel.textContent = showAllSoundtracks ? 'Hide Soundtracks' : `Open Soundtracks (${SOUNDTRACKS.length})`;
+      }
+      if (bottomBtn) {
+        bottomBtn.textContent = showAllSoundtracks ? 'Show less' : `Open Soundtracks (${hiddenCount} more)`;
+      }
+    }
+
+    function initSoundtrackPlayer() {
+      const audio = document.getElementById('moonkey-audio');
+      if (!audio) return;
+
+      audio.addEventListener('play', () => {
+        updateAudioPlayButton(true);
+        renderSoundtracksList();
+      });
+
+      audio.addEventListener('pause', () => {
+        updateAudioPlayButton(false);
+        renderSoundtracksList();
+      });
+
+      audio.addEventListener('timeupdate', () => {
+        const fillEl = document.getElementById('audio-progress-fill');
+        const curTimeEl = document.getElementById('audio-time-current');
+        const barEl = document.getElementById('audio-progress-bar');
+        if (curTimeEl) curTimeEl.textContent = formatAudioTime(audio.currentTime);
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+          const pct = Math.min(100, Math.max(0, (audio.currentTime / audio.duration) * 100));
+          if (fillEl) fillEl.style.width = `${pct}%`;
+          if (barEl) barEl.setAttribute('aria-valuenow', String(Math.round(pct)));
+        }
+      });
+
+      audio.addEventListener('loadedmetadata', () => {
+        const durTimeEl = document.getElementById('audio-time-duration');
+        if (durTimeEl) durTimeEl.textContent = formatAudioTime(audio.duration);
+      });
+
+      audio.addEventListener('ended', () => {
+        nextTrack();
+      });
+
+      loadTrack(0, false);
+    }
+
     function openGalleryByItem(item) {
       if (!item) return;
+
+      const bgAudio = document.getElementById('moonkey-audio');
+      if (bgAudio && !bgAudio.paused) {
+        bgAudio.pause();
+      }
 
       // Release all background video connections and hardware decoders before opening modal
       suspendBackgroundVideos();
@@ -1075,6 +1392,7 @@
 
     renderXPosts();
     renderGallery();
+    initSoundtrackPlayer();
   </script>
 
   <script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
