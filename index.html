@@ -730,8 +730,8 @@
     // Order rule: always place the newest post (by date & time) first so it appears
     // on the left on desktop and first (top) in the vertical scroll stack on mobile.
     const X_POSTS = [
-      { url: "https://x.com/OGMoonkey/status/2130836635441152031" },
-      { url: "https://x.com/OGMoonkey/status/2130745944404824226" }
+      { url: "https://x.com/OGMoonkey/status/2131548644746973411" },
+      { url: "https://x.com/OGMoonkey/status/2131457891647586509" }
     ];
 
     function renderXPosts() {
@@ -1194,8 +1194,15 @@
     }
 
     function toggleSoundtracksList() {
+      const wasExpanded = showAllSoundtracks;
       showAllSoundtracks = !showAllSoundtracks;
       renderSoundtracksList();
+      if (wasExpanded) {
+        const soundtracksSection = document.getElementById('soundtracks');
+        if (soundtracksSection) {
+          soundtracksSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
     }
 
     function renderSoundtracksList() {
