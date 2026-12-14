@@ -601,7 +601,7 @@
           </button>
         </div>
 
-        <audio id="moonkey-audio" preload="none"></audio>
+        <audio id="moonkey-audio" preload="metadata"></audio>
       </div>
     </div>
   </section>
@@ -1083,6 +1083,7 @@
     const SOUNDTRACK_PREVIEW_LIMIT = 2;
     let showAllSoundtracks = false;
     let currentTrackIndex = 0;
+    let isAudioLoading = false;
 
     const SOUNDTRACKS = [
       { title: "Far Out, Slow Down", artist: "Roger Grobert", album: "MOONKEY", src: "far-out-slow-down.mp3", cover: "cKu0PZ-imQ9lpETz.jpg" },
@@ -1122,12 +1123,27 @@
       }
     }
 
+    function triggerAudioPlay(audio) {
+      if (!audio) return;
+      isAudioLoading = true;
+      renderSoundtracksList();
+      audio.load();
+      const promise = audio.play();
+      if (promise && typeof promise.catch === 'function') {
+        promise.catch(() => {
+          isAudioLoading = false;
+          renderSoundtracksList();
+        });
+      }
+    }
+
     function loadTrack(index, autoplay = false) {
       const audio = document.getElementById('moonkey-audio');
       if (!audio || !SOUNDTRACKS.length) return;
 
       currentTrackIndex = (index + SOUNDTRACKS.length) % SOUNDTRACKS.length;
       const track = SOUNDTRACKS[currentTrackIndex];
+      isAudioLoading = false;
 
       const titleEl = document.getElementById('audio-current-title');
       const artistEl = document.getElementById('audio-current-artist');
@@ -1155,7 +1171,7 @@
       renderSoundtracksList();
 
       if (autoplay) {
-        audio.play().catch(() => {});
+        triggerAudioPlay(audio);
       }
     }
 
@@ -1169,8 +1185,9 @@
       }
 
       if (audio.paused) {
-        audio.play().catch(() => {});
+        triggerAudioPlay(audio);
       } else {
+        isAudioLoading = false;
         audio.pause();
       }
     }
@@ -1218,6 +1235,12 @@
       listEl.innerHTML = visibleTracks.map((track, idx) => {
         const isActive = idx === currentTrackIndex;
         const numLabel = String(idx + 1).padStart(2, '0');
+        let statusLabel = 'Play';
+        if (isActive && isPlaying) {
+          statusLabel = 'Playing';
+        } else if (isActive && isAudioLoading) {
+          statusLabel = 'Loading...';
+        }
         return `
           <button
             type="button"
@@ -1232,7 +1255,7 @@
               </div>
             </div>
             <span class="shrink-0 rounded-lg border px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider ${isActive ? 'border-sunset-400/50 bg-sunset-500/20 text-sunset-300' : 'border-white/10 bg-white/5 text-moon-200/80 group-hover:border-sunset-400/40 group-hover:text-sunset-300'}">
-              ${isActive && isPlaying ? 'Playing' : 'Play'}
+              ${statusLabel}
             </span>
           </button>
         `;
@@ -1248,13 +1271,29 @@
       if (!audio) return;
 
       audio.addEventListener('play', () => {
+        isAudioLoading = false;
         updateAudioPlayButton(true);
         renderSoundtracksList();
       });
 
       audio.addEventListener('pause', () => {
+        isAudioLoading = false;
         updateAudioPlayButton(false);
         renderSoundtracksList();
+      });
+
+      audio.addEventListener('waiting', () => {
+        if (!audio.paused) {
+          isAudioLoading = true;
+          renderSoundtracksList();
+        }
+      });
+
+      audio.addEventListener('canplay', () => {
+        if (isAudioLoading) {
+          isAudioLoading = false;
+          renderSoundtracksList();
+        }
       });
 
       audio.addEventListener('timeupdate', () => {
